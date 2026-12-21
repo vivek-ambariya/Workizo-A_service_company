@@ -36,11 +36,10 @@ const PageHeader = ({ breadcrumbs = [], title, description, actions, loading }) 
               const isLast = idx === breadcrumbs.length - 1;
               if (isLast || !crumb.path) {
                 return (
-                  <Typography
+                  <Typography sx={{ fontWeight: isLast ? 600 : 400 }}
                     key={crumb.label}
                     variant="body2"
                     color={isLast ? 'text.primary' : 'text.secondary'}
-                    fontWeight={isLast ? 600 : 400}
                   >
                     {crumb.label}
                   </Typography>

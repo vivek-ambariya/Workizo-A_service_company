@@ -54,27 +54,51 @@ api.interceptors.request.use(
   }
 );
 
+// Auth endpoints return 401 for bad credentials, not for an expired token
+const AUTH_URL_PATTERN = /accounts\/(login|register|refresh|logout)\/|auth\/google-login\//;
+
+// Share a single in-flight refresh between concurrent 401s
+let refreshPromise = null;
+const refreshAccessToken = (refreshToken) => {
+  if (!refreshPromise) {
+    refreshPromise = axios
+      .post(buildApiUrl('/api/accounts/refresh/'), { refresh: refreshToken })
+      .then((response) => {
+        const { access, refresh } = response.data;
+        localStorage.setItem('access_token', access);
+        // Refresh tokens rotate; the old one is blacklisted
+        if (refresh) localStorage.setItem('refresh_token', refresh);
+        return access;
+      })
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+  return refreshPromise;
+};
+
 // Response Interceptor: Auto Token Refresh on 401
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
-    
+
     // Check if error is 401 and not already retried
-    if (error.response && error.response.status === 401 && !originalRequest._retry) {
+    if (
+      error.response &&
+      error.response.status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !AUTH_URL_PATTERN.test(originalRequest.url || '')
+    ) {
       originalRequest._retry = true;
       const refreshToken = localStorage.getItem('refresh_token');
-      
+
       if (refreshToken) {
         try {
           // Attempt token refresh
-          const response = await axios.post(buildApiUrl('/api/accounts/refresh/'), {
-            refresh: refreshToken,
-          });
-          
-          const { access } = response.data;
-          localStorage.setItem('access_token', access);
-          
+          const access = await refreshAccessToken(refreshToken);
+
           // Retry original request with new token
           originalRequest.headers.Authorization = `Bearer ${access}`;
           return api(originalRequest);

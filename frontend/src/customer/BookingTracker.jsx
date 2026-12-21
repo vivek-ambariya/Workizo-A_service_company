@@ -480,7 +480,7 @@ function BookingTracker() {
 
   if (loading) {
     return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="80vh">
+      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '80vh' }}>
         <CircularProgress size={48} sx={{ color: tokens.colors.primary }} />
       </Box>
     );
@@ -570,7 +570,7 @@ function BookingTracker() {
   return (
     <Box sx={{ maxWidth: '1300px', margin: '0 auto', px: { xs: 2, md: 4 }, py: 3 }}>
       {/* Top Header with Breadcrumbs & Action Buttons */}
-      <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ mb: 4, flexWrap: 'wrap', gap: 2 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4, flexWrap: 'wrap', gap: 2 }}>
         <Breadcrumbs separator="›" aria-label="breadcrumb" sx={{ fontSize: '0.875rem' }}>
           <Link to="/customer/dashboard" style={{ textDecoration: 'none', color: tokens.colors.textSecondary, fontWeight: 500 }}>
             Home
@@ -578,12 +578,12 @@ function BookingTracker() {
           <Link to="/customer/dashboard" style={{ textDecoration: 'none', color: tokens.colors.textSecondary, fontWeight: 500 }}>
             My Bookings
           </Link>
-          <Typography color="text.primary" fontWeight={600} sx={{ fontSize: '0.875rem' }}>
+          <Typography color="text.primary" sx={{ fontWeight: 600, fontSize: '0.875rem' }}>
             Booking Details
           </Typography>
         </Breadcrumbs>
 
-        <Box display="flex" gap={2}>
+        <Box sx={{ display: 'flex', gap: 2 }}>
           <Button
             variant="contained"
             startIcon={<ArrowBackIcon />}
@@ -605,33 +605,33 @@ function BookingTracker() {
 
       {/* SECTION 2: Large Header */}
       <Paper elevation={0} sx={{ p: 3, mb: 4, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-        <Grid container spacing={3} alignItems="center">
-          <Grid item xs={12} md={7} sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+        <Grid sx={{ alignItems: 'center' }} container spacing={3}>
+          <Grid size={{ xs: 12, md: 7 }} sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
             <Box>
-              <Typography variant="caption" color="text.secondary" fontWeight={700} display="block" sx={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: 'block', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Tracking ID
               </Typography>
-              <Typography variant="h3" fontWeight={900} sx={{ fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary, fontSize: { xs: '1.75rem', md: '2.25rem' }, lineHeight: 1.2 }}>
+              <Typography variant="h3" sx={{ fontWeight: 900, fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary, fontSize: { xs: '1.75rem', md: '2.25rem' }, lineHeight: 1.2 }}>
                 {booking.tracking_id || `WRK-${booking.id + 10000}`}
               </Typography>
             </Box>
-            <Box display="flex" flexDirection="column" gap={0.5}>
-              <Typography variant="caption" color="text.secondary" fontWeight={700} sx={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Service Category
               </Typography>
-              <Typography variant="h6" fontWeight={700} sx={{ color: tokens.colors.textSecondary }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: tokens.colors.textSecondary }}>
                 {categoryName}
               </Typography>
             </Box>
             <Box sx={{ alignSelf: 'flex-start', mt: 0.5 }}>
               <Box sx={{ px: 2, py: 0.75, borderRadius: '20px', bgcolor: statusBadge.bg, display: 'inline-flex', alignItems: 'center' }}>
-                <Typography variant="caption" fontWeight={800} sx={{ color: statusBadge.color, textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '0.75rem' }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, color: statusBadge.color, textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '0.75rem' }}>
                   {booking.status.replace('_', ' ')}
                 </Typography>
               </Box>
             </Box>
           </Grid>
-          <Grid item xs={12} md={5} sx={{ display: 'flex', justifyContent: { xs: 'flex-start', md: 'flex-end' }, alignItems: 'center' }}>
+          <Grid size={{ xs: 12, md: 5 }} sx={{ display: 'flex', justifyContent: { xs: 'flex-start', md: 'flex-end' }, alignItems: 'center' }}>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, width: '100%', maxWidth: '340px', ml: { md: 'auto' } }}>
               {[
                 { label: 'Booking Date', value: new Date(booking.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) },
@@ -640,11 +640,11 @@ function BookingTracker() {
                 { label: 'Payment Method', value: booking.payment?.method ? booking.payment.method.toUpperCase() : 'N/A' },
                 { label: 'Requested Time', value: new Date(booking.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) }
               ].map((item, idx) => (
-                <Box key={idx} display="flex" justifyContent="space-between" alignItems="center">
-                  <Typography variant="body2" color="text.secondary" fontWeight={600}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }} key={idx}>
+                  <Typography sx={{ fontWeight: 600 }} variant="body2" color="text.secondary">
                     {item.label}
                   </Typography>
-                  <Typography variant="body2" fontWeight={800} sx={{ color: item.color || tokens.colors.primary }}>
+                  <Typography variant="body2" sx={{ fontWeight: 800, color: item.color || tokens.colors.primary }}>
                     {item.value}
                   </Typography>
                 </Box>
@@ -662,16 +662,16 @@ function BookingTracker() {
           { label: 'Mode', value: 'Instant', icon: <FlashOnIcon sx={{ fontSize: 36, color: '#f59e0b' }} /> },
           { label: 'Captain Assigned', value: booking.worker?.full_name || 'Searching...', icon: <PersonIcon sx={{ fontSize: 36, color: '#1A73E8' }} /> }
         ].map((card, idx) => (
-          <Grid item xs={12} sm={6} md={3} key={idx}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={idx}>
             <Paper elevation={0} sx={{ p: 2, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', display: 'flex', alignItems: 'center', gap: 2, height: '100%', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
               <Box sx={{ p: 1.25, borderRadius: '12px', bgcolor: 'rgba(0,0,0,0.02)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 {card.icon}
               </Box>
               <Box>
-                <Typography variant="caption" color="text.secondary" fontWeight={700} display="block" sx={{ textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: 'block', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   {card.label}
                 </Typography>
-                <Typography variant="subtitle2" fontWeight={800} sx={{ color: tokens.colors.primary, fontFamily: 'Outfit', mt: 0.25 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 800, color: tokens.colors.primary, fontFamily: 'Outfit', mt: 0.25 }}>
                   {card.value}
                 </Typography>
               </Box>
@@ -682,7 +682,7 @@ function BookingTracker() {
 
       {/* SECTION 5: FULL WIDTH TIMELINE STEPPER */}
       <Paper elevation={0} sx={{ p: 4, mb: 4, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, minHeight: '240px', display: 'flex', flexDirection: 'column', justifyContent: 'center', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-        <Typography variant="subtitle1" fontWeight={800} sx={{ mb: 4, color: tokens.colors.primary, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+        <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 4, color: tokens.colors.primary, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           Service Tracking
         </Typography>
         <Box sx={{ width: '100%', position: 'relative', px: { xs: 1, md: 3 } }}>
@@ -697,7 +697,7 @@ function BookingTracker() {
             }} />
           </Box>
 
-          <Grid container justifyContent="space-between">
+          <Grid sx={{ justifyContent: 'space-between' }} container>
             {[
               { key: 'searching', label: 'Searching', desc: 'Finding nearby captain' },
               { key: 'accepted', label: 'Accepted', desc: 'Captain assigned' },
@@ -727,7 +727,7 @@ function BookingTracker() {
               }
 
               return (
-                <Grid item key={idx} sx={{ zIndex: 2, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', width: '15%' }}>
+                <Grid key={idx} sx={{ zIndex: 2, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', width: '15%' }}>
                   <motion.div
                     animate={isActive ? { scale: [1, 1.12, 1] } : {}}
                     transition={{ repeat: Infinity, duration: 2 }}
@@ -746,8 +746,7 @@ function BookingTracker() {
                   </motion.div>
                   <Typography
                     variant="body2"
-                    fontWeight={800}
-                    sx={{ color: labelColor, display: 'block', mb: 0.5, fontSize: '0.85rem', whiteSpace: 'nowrap' }}
+                    sx={{ fontWeight: 800, color: labelColor, display: 'block', mb: 0.5, fontSize: '0.85rem', whiteSpace: 'nowrap' }}
                   >
                     {step.label}
                   </Typography>
@@ -767,17 +766,17 @@ function BookingTracker() {
       {/* SECTION 4: Two Column Layout */}
       <Grid container spacing={4}>
         {/* LEFT COLUMN 65% */}
-        <Grid item xs={12} lg={8}>
-          <Box display="flex" flexDirection="column" gap={3}>
+        <Grid size={{ xs: 12, lg: 8 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
 
             {/* Service Progress Card */}
             <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-              <Box display="flex" gap={2.5} alignItems="flex-start">
+              <Box sx={{ display: 'flex', gap: 2.5, alignItems: 'flex-start' }}>
                 <Box sx={{ p: 2, borderRadius: '16px', bgcolor: catStyle.bgColor, border: `1px solid ${catStyle.borderColor}` }}>
                   {catStyle.icon}
                 </Box>
-                <Box flex={1}>
-                  <Typography variant="h6" fontWeight={800} color={tokens.colors.primary}>
+                <Box sx={{ flex: 1 }}>
+                  <Typography sx={{ fontWeight: 800 }} variant="h6" color={tokens.colors.primary}>
                     {booking.status === 'searching' && "Broadcasting request to nearby Captains..."}
                     {booking.status === 'accepted' && `${booking.worker?.full_name || 'Captain'} accepted your booking.`}
                     {booking.status === 'on_the_way' && "Captain is en route to your place"}
@@ -814,13 +813,13 @@ function BookingTracker() {
             {/* SECTION 6: OTP VERIFICATION CARD */}
             {booking.status === 'arrived' && (
               <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, textAlign: 'center', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-                <Box display="flex" flexDirection="column" alignItems="center">
+                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                   <QrCode2Icon sx={{ fontSize: 56, color: tokens.colors.primary, mb: 1.5 }} />
-                  <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
+                  <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                     Service Check-In Code
                   </Typography>
-                  <Box display="flex" alignItems="center" gap={1.5} sx={{ bgcolor: 'rgba(0,0,0,0.02)', px: 3, py: 1.5, borderRadius: '12px', border: `1px solid ${tokens.borderColor}`, mb: 1.5 }}>
-                    <Typography variant="h5" fontWeight={800} color="primary" sx={{ letterSpacing: 3, fontFamily: 'Outfit' }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, bgcolor: 'rgba(0,0,0,0.02)', px: 3, py: 1.5, borderRadius: '12px', border: `1px solid ${tokens.borderColor}`, mb: 1.5 }}>
+                    <Typography variant="h5" color="primary" sx={{ fontWeight: 800, letterSpacing: 3, fontFamily: 'Outfit' }}>
                       {booking.qr_code_value ? String(booking.qr_code_value).substring(0, 8).toUpperCase() : 'N/A'}
                     </Typography>
                     <IconButton size="small" onClick={() => copyToClipboard(String(booking.qr_code_value).substring(0, 8).toUpperCase())}>
@@ -839,14 +838,14 @@ function BookingTracker() {
               <Box>
                 {booking.major_repairs.map((rep) => (
                   <Paper key={rep.id} elevation={0} sx={{ p: 3, mb: 2, border: `1px solid ${rep.status === 'pending' ? tokens.colors.primary : tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-                    <Typography variant="subtitle1" fontWeight={700}>
+                    <Typography sx={{ fontWeight: 700 }} variant="subtitle1">
                       Major Repair Approval Estimate
                     </Typography>
-                    <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 2 }}>
+                    <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
                       Captain requires authorization to install spare parts
                     </Typography>
                     <Box sx={{ p: 2, bgcolor: 'rgba(0,0,0,0.02)', borderRadius: '12px', mb: 2 }}>
-                      <Typography variant="h6" fontWeight={700} color="primary">
+                      <Typography sx={{ fontWeight: 700 }} variant="h6" color="primary">
                         Cost Estimate: ₹{rep.estimated_cost}
                       </Typography>
                       <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -854,7 +853,7 @@ function BookingTracker() {
                       </Typography>
                     </Box>
                     {rep.status === 'pending' ? (
-                      <Box display="flex" gap={2}>
+                      <Box sx={{ display: 'flex', gap: 2 }}>
                         <Button variant="contained" color="success" onClick={() => handleApproveRepair(rep.id, 'approved')} sx={{ borderRadius: '8px', textTransform: 'none', fontWeight: 700 }}>
                           Approve
                         </Button>
@@ -864,7 +863,7 @@ function BookingTracker() {
                       </Box>
                     ) : (
                       <Box sx={{ px: 2, py: 0.5, borderRadius: '20px', display: 'inline-block', bgcolor: rep.status === 'approved' ? 'rgba(22,163,74,0.1)' : 'rgba(220,38,38,0.1)' }}>
-                        <Typography variant="caption" fontWeight={700} color={rep.status === 'approved' ? 'success.main' : 'error.main'}>
+                        <Typography sx={{ fontWeight: 700 }} variant="caption" color={rep.status === 'approved' ? 'success.main' : 'error.main'}>
                           ESTIMATE {rep.status.toUpperCase()}
                         </Typography>
                       </Box>
@@ -877,38 +876,38 @@ function BookingTracker() {
             {/* SECTION 8: PAYMENT CARD */}
             {bill && (
               <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2 }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>
                   Bill Invoice Summary
                 </Typography>
                 <List disablePadding>
                   <ListItem sx={{ py: 1, px: 0 }}>
                     <ListItemText primary="Service/Labour base charge" />
-                    <Typography variant="body2" fontWeight={700}>₹{bill.labour_charges}</Typography>
+                    <Typography sx={{ fontWeight: 700 }} variant="body2">₹{bill.labour_charges}</Typography>
                   </ListItem>
                   <ListItem sx={{ py: 1, px: 0 }}>
                     <ListItemText primary="Spare parts & materials charges" />
-                    <Typography variant="body2" fontWeight={700}>₹{bill.parts_charges}</Typography>
+                    <Typography sx={{ fontWeight: 700 }} variant="body2">₹{bill.parts_charges}</Typography>
                   </ListItem>
                   <ListItem sx={{ py: 1, px: 0 }}>
                     <ListItemText primary="GST (18% inclusive)" />
-                    <Typography variant="body2" fontWeight={700}>₹{bill.gst}</Typography>
+                    <Typography sx={{ fontWeight: 700 }} variant="body2">₹{bill.gst}</Typography>
                   </ListItem>
                   {parseFloat(bill.discount) > 0 && (
                     <ListItem sx={{ py: 1, px: 0 }}>
                       <ListItemText primary="Promo Discount" sx={{ color: tokens.colors.success }} />
-                      <Typography variant="body2" color="success.main" fontWeight={700}>-₹{bill.discount}</Typography>
+                      <Typography sx={{ fontWeight: 700 }} variant="body2" color="success.main">-₹{bill.discount}</Typography>
                     </ListItem>
                   )}
                   <Divider sx={{ my: 1.5 }} />
                   <ListItem sx={{ py: 1, px: 0 }}>
-                    <ListItemText primary="Grand Total Payable" primaryTypographyProps={{ fontWeight: 800 }} />
-                    <Typography variant="h6" fontWeight={800} color="primary" sx={{ fontFamily: 'Outfit' }}>
+                    <ListItemText slotProps={{ primary: { fontWeight: 800 } }} primary="Grand Total Payable" />
+                    <Typography variant="h6" color="primary" sx={{ fontWeight: 800, fontFamily: 'Outfit' }}>
                       ₹{bill.grand_total}
                     </Typography>
                   </ListItem>
                 </List>
 
-                <Box display="flex" gap={2} sx={{ mt: 3, flexWrap: 'wrap' }}>
+                <Box sx={{ display: 'flex', gap: 2, mt: 3, flexWrap: 'wrap' }}>
                   <Button
                     variant="outlined"
                     startIcon={<DownloadIcon />}
@@ -929,14 +928,14 @@ function BookingTracker() {
                   ) : booking.status === 'ready_to_complete' || booking.payment?.status === 'PAID' ? (
                     <Box sx={{ px: 2.5, py: 1.25, bgcolor: 'rgba(22,163,74,0.1)', borderRadius: '10px', border: '1px solid rgba(22,163,74,0.3)', display: 'inline-flex', alignItems: 'center', gap: 1 }}>
                       <CheckCircleIcon sx={{ color: '#16a34a', fontSize: 20 }} />
-                      <Typography variant="body2" fontWeight={800} color="success.main">
+                      <Typography sx={{ fontWeight: 800 }} variant="body2" color="success.main">
                         Payment Transferred (PAID) ✓ — Awaiting Captain Verification & Job Completion
                       </Typography>
                     </Box>
                   ) : booking.status === 'WAITING_FOR_CASH_CONFIRMATION' ? (
                     <Box sx={{ px: 2.5, py: 1.25, bgcolor: 'rgba(245,158,11,0.1)', borderRadius: '10px', border: '1px solid rgba(245,158,11,0.3)', display: 'inline-flex', alignItems: 'center', gap: 1 }}>
                       <HourglassEmptyIcon sx={{ color: '#f59e0b', fontSize: 20 }} />
-                      <Typography variant="body2" fontWeight={800} color="warning.main">
+                      <Typography sx={{ fontWeight: 800 }} variant="body2" color="warning.main">
                         Cash Selected — Please pay ₹{bill.grand_total} to Captain. Awaiting Captain Cash Confirmation.
                       </Typography>
                     </Box>
@@ -957,12 +956,12 @@ function BookingTracker() {
 
             {/* SECTION 7: LIVE STATUS EVENTS FEED */}
             <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-              <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>
                 Live Service Status Feed
               </Typography>
-              <Box display="flex" alignItems="center" gap={1.5} sx={{ p: 1.5, bgcolor: 'rgba(26,115,232,0.05)', borderRadius: '12px', borderLeft: '4px solid #1A73E8' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 1.5, bgcolor: 'rgba(26,115,232,0.05)', borderRadius: '12px', borderLeft: '4px solid #1A73E8' }}>
                 <CircularProgress size={16} sx={{ color: '#1A73E8' }} />
-                <Typography variant="body2" fontWeight={600} color="primary">
+                <Typography sx={{ fontWeight: 600 }} variant="body2" color="primary">
                   {booking.status === 'searching' && "Listening for service captain coordinates..."}
                   {booking.status === 'accepted' && `${booking.worker?.full_name || 'Captain'} accepted your booking.`}
                   {booking.status === 'on_the_way' && "Captain en route to destination address."}
@@ -977,7 +976,7 @@ function BookingTracker() {
 
             {/* SECTION 9: SERVICE HISTORY EVENT TRACKER */}
             <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-              <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2.5 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2.5 }}>
                 Activity Time Log
               </Typography>
               <Box sx={{ position: 'relative', pl: 3, borderLeft: `2px solid ${tokens.borderColor}` }}>
@@ -989,10 +988,10 @@ function BookingTracker() {
                       borderRadius: '50%', bgcolor: log.active ? '#1A73E8' : '#D1D5DB',
                       border: '2px solid #ffffff'
                     }} />
-                    <Typography variant="caption" color="text.secondary" fontWeight={600} display="block">
+                    <Typography sx={{ fontWeight: 600, display: 'block' }} variant="caption" color="text.secondary">
                       {log.time}
                     </Typography>
-                    <Typography variant="subtitle2" fontWeight={700} sx={{ color: log.active ? tokens.colors.primary : 'text.secondary' }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: log.active ? tokens.colors.primary : 'text.secondary' }}>
                       {log.title}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -1006,10 +1005,10 @@ function BookingTracker() {
             {/* Rating/Feedback card */}
             {booking.status === 'completed' && !booking.rating && (
               <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>
                   Submit Service Feedback
                 </Typography>
-                <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 2.5 }}>
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2.5 }}>
                   Let us know about your repair experience
                 </Typography>
                 <Box sx={{ mb: 2.5 }}>
@@ -1046,7 +1045,7 @@ function BookingTracker() {
             {/* Display submitted rating card */}
             {booking.status === 'completed' && booking.rating && (
               <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1.5 }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
                   Your Submitted Review
                 </Typography>
                 <Box sx={{ mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -1056,7 +1055,7 @@ function BookingTracker() {
                     size="medium"
                     sx={{ color: tokens.colors.primary }}
                   />
-                  <Typography variant="subtitle2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="subtitle2">
                     ({booking.rating.rating}/5)
                   </Typography>
                 </Box>
@@ -1072,17 +1071,17 @@ function BookingTracker() {
         </Grid>
 
         {/* RIGHT COLUMN 35% */}
-        <Grid item xs={12} lg={4}>
-          <Box display="flex" flexDirection="column" gap={3}>
+        <Grid size={{ xs: 12, lg: 4 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
 
             {/* Captain Information */}
             <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-              <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>
                 Service Partner
               </Typography>
               {booking.worker ? (
                 <Box>
-                  <Box display="flex" alignItems="center" gap={2} sx={{ mb: 2.5 }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2.5 }}>
                     <Avatar
                       src={booking.worker.profile?.profile_photo}
                       sx={{
@@ -1096,12 +1095,12 @@ function BookingTracker() {
                       {booking.worker.full_name?.charAt(0).toUpperCase()}
                     </Avatar>
                     <Box>
-                      <Typography variant="subtitle1" fontWeight={800}>
+                      <Typography sx={{ fontWeight: 800 }} variant="subtitle1">
                         {booking.worker.full_name}
                       </Typography>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                         <StarIcon sx={{ color: '#f59e0b', fontSize: 16 }} />
-                        <Typography variant="body2" fontWeight={700}>
+                        <Typography sx={{ fontWeight: 700 }} variant="body2">
                           {booking.worker.profile?.rating || '4.8'}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
@@ -1115,7 +1114,7 @@ function BookingTracker() {
                     Phone Contact: <b>{booking.worker.phone}</b>
                   </Typography>
 
-                  <Box display="flex" gap={2}>
+                  <Box sx={{ display: 'flex', gap: 2 }}>
                     <Button
                       fullWidth
                       variant="outlined"
@@ -1152,16 +1151,16 @@ function BookingTracker() {
 
             {/* Service Location */}
             <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-              <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>
                 Service Location
               </Typography>
-              <Box display="flex" gap={1.5} alignItems="flex-start">
+              <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
                 <RoomIcon sx={{ color: tokens.colors.primary, mt: 0.25 }} />
                 <Box>
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     {booking.address}
                   </Typography>
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
                     {booking.city}, {booking.state} - {booking.pincode}
                   </Typography>
                 </Box>
@@ -1170,20 +1169,20 @@ function BookingTracker() {
 
             {/* Booking Information */}
             <Paper elevation={0} sx={{ p: 3, border: `1px solid ${tokens.borderColor}`, borderRadius: '18px', bgcolor: tokens.colors.paper, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
-              <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>
                 Booking Details
               </Typography>
               <List disablePadding>
                 <ListItem sx={{ py: 1, px: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ textTransform: 'uppercase' }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase' }}>
                     Created Timestamp
                   </Typography>
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     {new Date(booking.created_at).toLocaleString('en-IN')}
                   </Typography>
                 </ListItem>
                 <ListItem sx={{ py: 1, px: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ textTransform: 'uppercase' }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase' }}>
                     Problem Description
                   </Typography>
                   <Typography variant="body2" sx={{ lineHeight: 1.5, mt: 0.5 }}>
@@ -1199,12 +1198,11 @@ function BookingTracker() {
 
 
       {/* Payment Selection Modal */}
-      <Dialog
+      <Dialog slotProps={{ paper: { style: { borderRadius: '20px', padding: '16px' } } }}
         open={paymentModalOpen}
         onClose={() => !paying && setPaymentModalOpen(false)}
         maxWidth="xs"
         fullWidth
-        PaperProps={{ style: { borderRadius: '20px', padding: '16px' } }}
       >
         <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, textAlign: 'center', pb: 1 }}>
           Checkout & Payment
@@ -1213,21 +1211,21 @@ function BookingTracker() {
           {paymentSuccess ? (
             <Box sx={{ textAlign: 'center', py: 4 }}>
               <CheckCircleIcon color="success" sx={{ fontSize: 64, mb: 2 }} />
-              <Typography variant="h6" fontWeight="800">Payment Verified!</Typography>
+              <Typography sx={{ fontWeight: '800' }} variant="h6">Payment Verified!</Typography>
               <Typography variant="body2" color="text.secondary">Earnings deposited to worker's wallet.</Typography>
             </Box>
           ) : (
             <Box sx={{ py: 1 }}>
               <Box sx={{ p: 2, mb: 3, bgcolor: 'rgba(26,115,232,0.06)', borderRadius: '14px', border: '1px solid rgba(26,115,232,0.15)', textAlign: 'center' }}>
-                <Typography variant="caption" color="text.secondary" fontWeight={700} display="block" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
+                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: 'block', textTransform: 'uppercase', letterSpacing: 1 }}>
                   Total Invoice Amount
                 </Typography>
-                <Typography variant="h4" fontWeight={900} color="primary" sx={{ fontFamily: 'Outfit', mt: 0.5 }}>
+                <Typography variant="h4" color="primary" sx={{ fontWeight: 900, fontFamily: 'Outfit', mt: 0.5 }}>
                   ₹{bill?.grand_total}
                 </Typography>
               </Box>
 
-              <Box display="flex" flexDirection="column" gap={2}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {/* 1. RAZORPAY ONLINE CHECKOUT */}
                 <Paper
                   elevation={0}
@@ -1246,10 +1244,10 @@ function BookingTracker() {
                     }
                   }}
                 >
-                  <Box display="flex" alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
-                    <Box display="flex" alignItems="center" gap={1.5}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                       <AccountBalanceWalletIcon color="primary" sx={{ fontSize: 28 }} />
-                      <Typography variant="subtitle1" fontWeight={800}>
+                      <Typography sx={{ fontWeight: 800 }} variant="subtitle1">
                         Razorpay Online Checkout
                       </Typography>
                     </Box>
@@ -1261,10 +1259,10 @@ function BookingTracker() {
                     UPI (Google Pay, PhonePe, Paytm, BHIM), Credit/Debit Cards, Netbanking & Wallets.
                   </Typography>
 
-                  <Box display="flex" alignItems="center" justifyContent="space-between">
-                    <Box display="flex" alignItems="center" gap={0.5} color="text.secondary">
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: 'text.secondary' }}>
                       <SecurityIcon sx={{ fontSize: 16, color: '#16a34a' }} />
-                      <Typography variant="caption" fontWeight={700} color="success.main">
+                      <Typography sx={{ fontWeight: 700 }} variant="caption" color="success.main">
                         Secured by Razorpay • 256-bit SSL
                       </Typography>
                     </Box>
@@ -1297,16 +1295,16 @@ function BookingTracker() {
                     }
                   }}
                 >
-                  <Box display="flex" alignItems="center" gap={1.5} sx={{ mb: 1 }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1 }}>
                     <LocalAtmIcon sx={{ color: '#16a34a', fontSize: 28 }} />
-                    <Typography variant="subtitle1" fontWeight={800}>
+                    <Typography sx={{ fontWeight: 800 }} variant="subtitle1">
                       Cash on Delivery
                     </Typography>
                   </Box>
                   <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
                     Pay cash directly to the service captain after work inspection.
                   </Typography>
-                  <Box display="flex" justifyContent="flex-end">
+                  <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
                     <Button
                       variant="outlined"
                       size="small"

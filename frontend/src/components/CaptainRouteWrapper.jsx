@@ -8,13 +8,7 @@ const CaptainRouteWrapper = ({ children, requireApproved }) => {
 
   if (loading) {
     return (
-      <Box 
-        display="flex" 
-        flexDirection="column"
-        alignItems="center" 
-        justifyContent="center" 
-        minHeight="100vh"
-        bgcolor="#FAFAFB"
+      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', bgcolor: '#FAFAFB' }}
       >
         <CircularProgress color="primary" />
         <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>

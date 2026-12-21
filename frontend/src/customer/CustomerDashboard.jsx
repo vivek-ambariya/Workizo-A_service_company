@@ -358,7 +358,7 @@ function CustomerDashboard() {
                 <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block' }}>
                   📍 Current Location
                 </Typography>
-                <Typography variant="h5" fontWeight={700} sx={{ fontFamily: 'Outfit, sans-serif', mt: 0.5, color: tokens.colors.primary, lineHeight: 1.2 }} noWrap>
+                <Typography variant="h5" sx={{ fontWeight: 700, fontFamily: 'Outfit, sans-serif', mt: 0.5, color: tokens.colors.primary, lineHeight: 1.2 }} noWrap>
                   {locationLoading ? 'Detecting location…' : (locationLabel || 'Select location')}
                 </Typography>
                 {locationDenied && (
@@ -453,7 +453,7 @@ function CustomerDashboard() {
         {/* ── 3. SERVICE CATEGORIES ────────────────────────────────────── */}
         <Box sx={span.full}>
           <Box sx={{ mb: 2.5 }}>
-            <Typography variant="h6" fontWeight={700} sx={{ fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary }}>
+            <Typography variant="h6" sx={{ fontWeight: 700, fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary }}>
               Services
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -520,7 +520,7 @@ function CustomerDashboard() {
                     }}>
                       {styles.icon}
                     </Box>
-                    <Typography variant="subtitle2" fontWeight={700} sx={{ color: tokens.colors.primary, lineHeight: 1.2 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: tokens.colors.primary, lineHeight: 1.2 }}>
                       {cat.name}
                     </Typography>
                   </Box>
@@ -535,7 +535,7 @@ function CustomerDashboard() {
           <Box sx={span.full}>
             <Box sx={{ mb: 2.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <Box>
-                <Typography variant="h6" fontWeight={700} sx={{ fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary }}>
+                <Typography variant="h6" sx={{ fontWeight: 700, fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary }}>
                   Active Bookings
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -612,7 +612,7 @@ function CustomerDashboard() {
                           {catStyle?.icon || <HandymanIcon sx={{ fontSize: 22, color: '#6B7280' }} />}
                         </Box>
                         <Box>
-                          <Typography variant="subtitle1" fontWeight={700} sx={{ color: tokens.colors.primary }}>
+                          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: tokens.colors.primary }}>
                             {bk.service_category_detail?.name}
                           </Typography>
                           <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
@@ -631,7 +631,7 @@ function CustomerDashboard() {
                         <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                           Assigned Captain
                         </Typography>
-                        <Typography variant="body2" fontWeight={700} sx={{ mt: 0.5, color: tokens.colors.primary }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, mt: 0.5, color: tokens.colors.primary }}>
                           {bk.worker ? bk.worker.full_name : 'Finding Captain...'}
                         </Typography>
                       </Box>
@@ -640,7 +640,7 @@ function CustomerDashboard() {
                         <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                           ETA / Schedule
                         </Typography>
-                        <Typography variant="body2" fontWeight={700} sx={{ mt: 0.5, color: bk.status !== 'searching' ? 'primary.main' : 'text.primary' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, mt: 0.5, color: bk.status !== 'searching' ? 'primary.main' : 'text.primary' }}>
                           {arrivalText}
                         </Typography>
                       </Box>
@@ -650,11 +650,11 @@ function CustomerDashboard() {
 
                     {/* Progress Timeline bar */}
                     <Box>
-                      <Box display="flex" justifyContent="space-between" mb={1}>
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                         <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
                           Progress Timeline
                         </Typography>
-                        <Typography variant="caption" fontWeight={700} sx={{ color: tokens.colors.accent }}>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: tokens.colors.accent }}>
                           {getCardProgressLabel(bk.status)}
                         </Typography>
                       </Box>
@@ -701,7 +701,7 @@ function CustomerDashboard() {
         {/* ── 5. BOOKING HISTORY ───────────────────────────────────────── */}
         <Box sx={span.full}>
           <Box sx={{ mb: 2.5 }}>
-            <Typography variant="h6" fontWeight={700} sx={{ fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary }}>
+            <Typography variant="h6" sx={{ fontWeight: 700, fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary }}>
               Booking History
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -759,11 +759,9 @@ function CustomerDashboard() {
                             : <HandymanIcon sx={{ fontSize: 20, color: '#6B7280' }} />
                           }
                         </Box>
-                        <ListItemText
+                        <ListItemText slotProps={{ primary: { fontWeight: 700, variant: 'body2', color: tokens.colors.primary }, secondary: { variant: 'caption', color: 'text.secondary' } }}
                           primary={bk.service_category_detail?.name}
                           secondary={`${new Date(bk.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}  ·  #${bk.tracking_id || bk.id}`}
-                          primaryTypographyProps={{ fontWeight: 700, variant: 'body2', color: tokens.colors.primary }}
-                          secondaryTypographyProps={{ variant: 'caption', color: 'text.secondary' }}
                         />
                         <StatusBadge status={bk.status} />
                       </ListItem>
@@ -781,7 +779,7 @@ function CustomerDashboard() {
         {/* ── 5B. PAYMENT & BILLING HISTORY ─────────────────────────────── */}
         <Box sx={span.full}>
           <Box sx={{ mb: 2.5 }}>
-            <Typography variant="h6" fontWeight={700} sx={{ fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary }}>
+            <Typography variant="h6" sx={{ fontWeight: 700, fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary }}>
               Payment & Billing History
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -936,10 +934,9 @@ function CustomerDashboard() {
       </DashboardGrid>
 
       {/* ── Location Change Dialog ──────────────────────────────────────── */}
-      <Dialog
+      <Dialog slotProps={{ paper: { sx: { borderRadius: `${tokens.borderRadius}px`, minWidth: 320 } } }}
         open={changeOpen}
         onClose={() => setChangeOpen(false)}
-        PaperProps={{ sx: { borderRadius: `${tokens.borderRadius}px`, minWidth: 320 } }}
       >
         <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontWeight: 600 }}>
           📍 Change Location

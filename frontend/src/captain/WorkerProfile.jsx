@@ -145,10 +145,10 @@ const WorkerProfile = () => {
 
                 {/* Profile Photo Update */}
                 <Box sx={span.full}>
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1, fontWeight: 600 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 600 }}>
                     Profile Photo (Optional Update)
                   </Typography>
-                  <Box display="flex" alignItems="center" gap={3}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
                     <Avatar
                       src={profilePhotoFile ? URL.createObjectURL(profilePhotoFile) : buildMediaUrl(user?.profile_photo)}
                       sx={{ width: 64, height: 64, border: `1px solid ${tokens.borderColor}` }}
@@ -166,7 +166,7 @@ const WorkerProfile = () => {
                         />
                       </Button>
                       {profilePhotoFile && (
-                        <Typography variant="caption" color="success.main" display="block" sx={{ mt: 1 }}>
+                        <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>
                           Selected: {profilePhotoFile.name}
                         </Typography>
                       )}
