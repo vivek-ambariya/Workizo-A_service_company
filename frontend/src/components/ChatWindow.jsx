@@ -198,12 +198,7 @@ function ChatWindow({ open, onClose, bookingId, currentUser, otherUser }) {
   if (!otherUser) return null;
 
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      fullWidth
-      maxWidth="sm"
-      PaperProps={{
+    <Dialog slotProps={{ paper: {
         sx: {
           borderRadius: '24px',
           height: '600px',
@@ -211,7 +206,11 @@ function ChatWindow({ open, onClose, bookingId, currentUser, otherUser }) {
           flexDirection: 'column',
           boxShadow: '0 10px 40px rgba(0,0,0,0.12)'
         }
-      }}
+      } }}
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
     >
       {/* HEADER */}
       <DialogTitle
@@ -224,7 +223,7 @@ function ChatWindow({ open, onClose, bookingId, currentUser, otherUser }) {
           bgcolor: tokens.colors.paper
         }}
       >
-        <Box display="flex" alignItems="center" gap={2}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Badge
             overlap="circular"
             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
@@ -257,7 +256,7 @@ function ChatWindow({ open, onClose, bookingId, currentUser, otherUser }) {
             </Avatar>
           </Badge>
           <Box>
-            <Typography variant="subtitle1" fontWeight={700} sx={{ lineHeight: 1.2 }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
               {otherUser.full_name}
             </Typography>
             <Typography variant="caption" color="text.secondary">
@@ -320,7 +319,7 @@ function ChatWindow({ open, onClose, bookingId, currentUser, otherUser }) {
                 </Paper>
                 
                 {/* Meta details: Time and read checkmark */}
-                <Box display="flex" alignItems="center" gap={0.5} sx={{ mt: 0.5, px: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.5, px: 1 }}>
                   <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.7rem' }}>
                     {formatTime(msg.created_at)}
                   </Typography>
@@ -356,7 +355,13 @@ function ChatWindow({ open, onClose, bookingId, currentUser, otherUser }) {
           alignItems: 'center'
         }}
       >
-        <TextField
+        <TextField slotProps={{ input: {
+            sx: {
+              borderRadius: '16px',
+              bgcolor: '#f8fafc',
+              '& fieldset': { borderColor: tokens.borderColor }
+            }
+          } }}
           fullWidth
           placeholder="Type your message..."
           value={inputText}
@@ -365,13 +370,6 @@ function ChatWindow({ open, onClose, bookingId, currentUser, otherUser }) {
           variant="outlined"
           size="medium"
           disabled={socketStatus === 'disconnected'}
-          InputProps={{
-            sx: {
-              borderRadius: '16px',
-              bgcolor: '#f8fafc',
-              '& fieldset': { borderColor: tokens.borderColor }
-            }
-          }}
         />
         <Button
           onClick={handleSendMessage}

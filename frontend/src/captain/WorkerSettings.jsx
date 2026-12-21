@@ -46,13 +46,13 @@ function WorkerSettings() {
       <DashboardGrid>
         {/* Left Column: Preferences and Policies */}
         <Box sx={span.twoThirds}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             
             {/* General Preferences */}
             <DashboardCard title="General Preferences" subtitle="Manage interface settings and notifications">
               <Box sx={{ mt: 1 }}>
                 <Grid container spacing={3}>
-                  <Grid item xs={12} sm={6}>
+                  <Grid size={{ xs: 12, sm: 6 }}>
                     <FormControlLabel
                       control={
                         <Switch 
@@ -73,7 +73,7 @@ function WorkerSettings() {
                     />
                   </Grid>
 
-                  <Grid item xs={12} sm={6}>
+                  <Grid size={{ xs: 12, sm: 6 }}>
                     <FormControlLabel
                       control={
                         <Switch 
@@ -94,7 +94,7 @@ function WorkerSettings() {
                     />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <FormControl fullWidth>
                       <InputLabel>Application Language</InputLabel>
                       <Select
@@ -134,7 +134,7 @@ function WorkerSettings() {
             {/* Policies */}
             <DashboardCard title="Privacy & Legal Policies" subtitle="Independent partner legal bounds and terms">
               <Box sx={{ mt: 1 }}>
-                <Typography variant="subtitle2" fontWeight={600}>
+                <Typography sx={{ fontWeight: 600 }} variant="subtitle2">
                   Terms & Conditions of Service
                 </Typography>
                 <Typography variant="body2" color="text.secondary" paragraph sx={{ mt: 0.5 }}>
@@ -143,7 +143,7 @@ function WorkerSettings() {
 
                 <Divider sx={{ my: 3 }} />
 
-                <Typography variant="subtitle2" fontWeight={600}>
+                <Typography sx={{ fontWeight: 600 }} variant="subtitle2">
                   Partner Privacy Policy
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -162,19 +162,19 @@ function WorkerSettings() {
                 Got questions or queries regarding service payouts, verification checks, or client disputes? Reach our dedicated Captain assistance team:
               </Typography>
               <Box sx={{ p: 2, bgcolor: tokens.colors.bg, borderRadius: `${tokens.borderRadiusSm}px` }}>
-                <Typography variant="body2" fontWeight={600}>
+                <Typography sx={{ fontWeight: 600 }} variant="body2">
                   Email Support:
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                   captain-support@workizo.com
                 </Typography>
-                <Typography variant="body2" fontWeight={600}>
+                <Typography sx={{ fontWeight: 600 }} variant="body2">
                   Phone Assistance:
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
                   +91 79 4004 0404
                 </Typography>
-                <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
                   Mon-Sat, 9:00 AM to 6:00 PM
                 </Typography>
               </Box>

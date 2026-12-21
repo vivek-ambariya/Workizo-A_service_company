@@ -61,7 +61,7 @@ const WorkerWaiting = () => {
             px: { xs: 3, sm: 4 }
           }}
         >
-          <Box display="flex" alignItems="center" gap={1.5}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Box
               sx={{
                 width: 38,
@@ -78,7 +78,7 @@ const WorkerWaiting = () => {
             >
               <Box component="img" src="/logo.png" sx={{ width: 34, height: 34, objectFit: 'contain' }} />
             </Box>
-            <Box display="flex" flexDirection="column" alignItems="flex-start">
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
               <Typography variant="h6" sx={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', 'Inter', sans-serif", fontWeight: 900, color: '#ffffff', lineHeight: 1.1, fontSize: '1.25rem', letterSpacing: '.03rem' }}>
                 WORKIZO
               </Typography>
@@ -125,8 +125,7 @@ const WorkerWaiting = () => {
 
           <Typography 
             variant="h4" 
-            fontWeight={900} 
-            sx={{ fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary, mb: 1.5 }}
+            sx={{ fontWeight: 900, fontFamily: 'Outfit, sans-serif', color: tokens.colors.primary, mb: 1.5 }}
           >
             Verification Submitted
           </Typography>
@@ -147,7 +146,7 @@ const WorkerWaiting = () => {
               display: 'inline-block'
             }}
           >
-            <Typography variant="caption" color="text.secondary" display="block" sx={{ fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px' }}>
               Current Status
             </Typography>
             <Typography variant="h6" color={tokens.colors.warning} sx={{ fontWeight: 800, mt: 0.5 }}>
@@ -169,7 +168,7 @@ const WorkerWaiting = () => {
             <CardContent sx={{ display: 'flex', gap: 2, p: 2.5, '&:last-child': { pb: 2.5 } }}>
               <BlockIcon sx={{ color: tokens.colors.error, mt: 0.25 }} />
               <Box>
-                <Typography variant="subtitle2" fontWeight={700} color="error" sx={{ mb: 0.5 }}>
+                <Typography variant="subtitle2" color="error" sx={{ fontWeight: 700, mb: 0.5 }}>
                   Access Restricted
                 </Typography>
                 <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.4, display: 'block' }}>
@@ -180,7 +179,7 @@ const WorkerWaiting = () => {
           </Card>
 
           {/* Action Buttons */}
-          <Box display="flex" flexDirection="column" gap={2}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Button
               variant="contained"
               onClick={handleRefreshStatus}

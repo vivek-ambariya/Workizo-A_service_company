@@ -21,7 +21,7 @@ const EmptyState = ({ icon, title, description, action }) => (
         {icon}
       </Box>
     )}
-    <Typography variant="subtitle1" fontWeight={400} gutterBottom>
+    <Typography sx={{ fontWeight: 400 }} variant="subtitle1" gutterBottom>
       {title}
     </Typography>
     {description && (
