@@ -1,6 +1,6 @@
 # 🚀 WORKIZO
 
-live link :  ([@workizo live]( (https://workizo-deploy.vercel.app/)))
+live link :  ([@workizo live] : (https://workizo-deploy.vercel.app/))
 
 > **Connecting Skilled Professionals to Every Home.**
 
