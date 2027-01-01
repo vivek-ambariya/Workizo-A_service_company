@@ -244,7 +244,7 @@ const WorkerLogin = ({ defaultSignUp = false }) => {
                 sx={{ mb: 1 }}
               />
 
-              <Box display="flex" justifyContent="flex-start" sx={{ mb: 2 }}>
+              <Box sx={{ display: 'flex', justifyContent: 'flex-start', mb: 2 }}>
                 <Link component={RouterLink} to="/forgot-password" variant="body2" color="primary" sx={{ fontWeight: 600 }}>
                   Forgot password?
                 </Link>
@@ -274,13 +274,15 @@ const WorkerLogin = ({ defaultSignUp = false }) => {
             <Divider sx={{ my: 2, fontSize: '0.8rem', color: 'text.secondary' }}>or use Google</Divider>
 
             {import.meta.env.VITE_GOOGLE_CLIENT_ID && import.meta.env.VITE_GOOGLE_CLIENT_ID !== 'MOCK_CLIENT_ID' ? (
-              <Box display="flex" justifyContent="center" width="100%" mb={2}>
-                <GoogleLogin
-                  onSuccess={handleGoogleSuccess}
-                  onError={() => toast.error("Google Sign-In failed.")}
-                  text="signin_with"
-                  width="340"
-                />
+              <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', mb: 2 }}>
+                {!isSignUp && (
+                  <GoogleLogin
+                    onSuccess={handleGoogleSuccess}
+                    onError={() => toast.error("Google Sign-In failed.")}
+                    text="signin_with"
+                    width="340"
+                  />
+                )}
               </Box>
             ) : (
               <Button
@@ -469,13 +471,15 @@ const WorkerLogin = ({ defaultSignUp = false }) => {
             <Divider sx={{ my: 1.5, fontSize: '0.8rem', color: 'text.secondary' }}>or use Google</Divider>
 
             {import.meta.env.VITE_GOOGLE_CLIENT_ID && import.meta.env.VITE_GOOGLE_CLIENT_ID !== 'MOCK_CLIENT_ID' ? (
-              <Box display="flex" justifyContent="center" width="100%" mb={2}>
-                <GoogleLogin
-                  onSuccess={handleGoogleSuccess}
-                  onError={() => toast.error("Google Sign-In failed.")}
-                  text="signup_with"
-                  width="340"
-                />
+              <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', mb: 2 }}>
+                {isSignUp && (
+                  <GoogleLogin
+                    onSuccess={handleGoogleSuccess}
+                    onError={() => toast.error("Google Sign-In failed.")}
+                    text="signup_with"
+                    width="340"
+                  />
+                )}
               </Box>
             ) : (
               <Button

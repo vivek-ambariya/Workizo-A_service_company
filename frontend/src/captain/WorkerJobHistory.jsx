@@ -136,27 +136,26 @@ function WorkerJobHistory() {
       <DashboardGrid>
         {/* Left Column: Filter Controls and List */}
         <Box sx={span.twoThirds}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             
             {/* Search Filters */}
             <DashboardCard title="Search & Filter Ledger" subtitle="Look up specific tasks by client name or ID">
               <Grid container spacing={2} sx={{ mt: 1 }}>
-                <Grid item xs={12} sm={8}>
-                  <TextField
-                    fullWidth
-                    placeholder="Search by Job ID, Customer Name, or Problem..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    InputProps={{
+                <Grid size={{ xs: 12, sm: 8 }}>
+                  <TextField slotProps={{ input: {
                       startAdornment: (
                         <InputAdornment position="start">
                           <SearchIcon />
                         </InputAdornment>
                       ),
-                    }}
+                    } }}
+                    fullWidth
+                    placeholder="Search by Job ID, Customer Name, or Problem..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
                   />
                 </Grid>
-                <Grid item xs={12} sm={4}>
+                <Grid size={{ xs: 12, sm: 4 }}>
                   <TextField
                     select
                     fullWidth
@@ -175,7 +174,7 @@ function WorkerJobHistory() {
 
             {/* List */}
             {loading ? (
-              <Box display="flex" flexDirection="column" gap={2}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {[1, 2, 3].map((n) => (
                   <Skeleton key={n} variant="rectangular" height={140} sx={{ borderRadius: `${tokens.borderRadius}px` }} />
                 ))}
@@ -190,7 +189,7 @@ function WorkerJobHistory() {
                 </Box>
               </DashboardCard>
             ) : (
-              <Box display="flex" flexDirection="column" gap={2}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {filteredJobs.map((job, idx) => {
                   const style = getStatusStyle(job.status);
                   return (
@@ -214,20 +213,20 @@ function WorkerJobHistory() {
                           borderColor: tokens.colors.accent,
                         }
                       }}>
-                        <Grid container spacing={3} alignItems="center">
-                          <Grid item xs={12} md={8}>
-                            <Box display="flex" alignItems="center" gap={1.5} sx={{ mb: 1.5 }}>
-                              <Typography variant="subtitle1" fontWeight={700}>
+                        <Grid sx={{ alignItems: 'center' }} container spacing={3}>
+                          <Grid size={{ xs: 12, md: 8 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
+                              <Typography sx={{ fontWeight: 700 }} variant="subtitle1">
                                 Job #{job.id}
                               </Typography>
                               <Box sx={{ px: 1.25, py: 0.25, borderRadius: '4px', bgcolor: style.bg, border: style.border }}>
-                                <Typography variant="caption" fontWeight={700} color={style.color}>
+                                <Typography sx={{ fontWeight: 700 }} variant="caption" color={style.color}>
                                   {job.status.replace('_', ' ').toUpperCase()}
                                 </Typography>
                               </Box>
                             </Box>
 
-                            <Typography variant="body2" fontWeight={600}>
+                            <Typography sx={{ fontWeight: 600 }} variant="body2">
                               Customer: {job.customer?.full_name}
                             </Typography>
                             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -238,15 +237,15 @@ function WorkerJobHistory() {
                             </Typography>
                           </Grid>
 
-                          <Grid item xs={12} md={4} sx={{ display: 'flex', flexDirection: 'column', alignItems: { md: 'flex-end' }, gap: 2 }}>
+                          <Grid size={{ xs: 12, md: 4 }} sx={{ display: 'flex', flexDirection: 'column', alignItems: { md: 'flex-end' }, gap: 2 }}>
                             <Box sx={{ textAlign: { md: 'right' } }}>
                               <Typography variant="caption" color="text.secondary">Completion Date</Typography>
-                              <Typography variant="body2" fontWeight={400}>
+                              <Typography sx={{ fontWeight: 400 }} variant="body2">
                                 {new Date(job.updated_at).toLocaleDateString('en-US', { dateStyle: 'medium' })}
                               </Typography>
                             </Box>
 
-                            <Box display="flex" gap={1.5}>
+                            <Box sx={{ display: 'flex', gap: 1.5 }}>
                               <Button
                                 variant="outlined"
                                 size="small"
@@ -282,7 +281,7 @@ function WorkerJobHistory() {
 
         {/* Right Column: Information Guide / Policy Details */}
         <Box sx={span.oneThird}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             <DashboardCard title="Ledger Information" subtitle="Understanding your history reports">
               <Typography variant="body2" color="text.secondary" paragraph>
                 This ledger logs all customer requests you have accepted. You can download invoice PDFs for completed orders at any time.

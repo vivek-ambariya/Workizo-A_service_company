@@ -278,7 +278,7 @@ const WorkerOnboarding = () => {
             px: 4
           }}
         >
-          <Box display="flex" alignItems="center" gap={1.5}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Box
               sx={{
                 width: 38,
@@ -295,7 +295,7 @@ const WorkerOnboarding = () => {
             >
               <Box component="img" src="/logo.png" sx={{ width: 34, height: 34, objectFit: 'contain' }} />
             </Box>
-            <Box display="flex" flexDirection="column" alignItems="flex-start">
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
               <Typography variant="h6" sx={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', 'Inter', sans-serif", fontWeight: 900, color: '#ffffff', lineHeight: 1.1, fontSize: '1.25rem', letterSpacing: '.03rem' }}>
                 WORKIZO
               </Typography>
@@ -319,7 +319,7 @@ const WorkerOnboarding = () => {
         <Paper elevation={0} sx={{ p: 4, borderRadius: `${tokens.borderRadius}px`, border: `1px solid ${tokens.borderColor}` }}>
           
           <Box sx={{ mb: 4 }}>
-            <Typography variant="h4" fontWeight={800} sx={{ fontFamily: 'Outfit, sans-serif' }} gutterBottom>
+            <Typography variant="h4" sx={{ fontWeight: 800, fontFamily: 'Outfit, sans-serif' }} gutterBottom>
               Captain Onboarding & KYC
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -344,22 +344,20 @@ const WorkerOnboarding = () => {
               </Box>
 
               <Box sx={span.half}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="Full Name"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('fullName') || ''}
                   {...register('fullName', { required: true })}
                   onChange={(e) => setValue('fullName', e.target.value, { shouldValidate: true })}
                 />
               </Box>
               <Box sx={span.half}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="Phone Number"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('phone') || ''}
                   {...register('phone', { required: true })}
                   onChange={(e) => setValue('phone', e.target.value, { shouldValidate: true })}
@@ -368,12 +366,11 @@ const WorkerOnboarding = () => {
 
               {/* Service Category & Experience */}
               <Box sx={span.half}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   select
                   label="Service Category"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('serviceCategoryId') || ''}
                   {...register('serviceCategoryId', { required: true })}
                   onChange={(e) => setValue('serviceCategoryId', e.target.value, { shouldValidate: true })}
@@ -387,12 +384,11 @@ const WorkerOnboarding = () => {
                 </TextField>
               </Box>
               <Box sx={span.half}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   type="number"
                   label="Years of Experience"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('experience') ?? ''}
                   {...register('experience', { required: true })}
                   onChange={(e) => setValue('experience', e.target.value, { shouldValidate: true })}
@@ -408,46 +404,42 @@ const WorkerOnboarding = () => {
               </Box>
 
               <Box sx={span.full}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   multiline
                   rows={2}
                   label="Street Address"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('address') || ''}
                   {...register('address', { required: true })}
                   onChange={(e) => setValue('address', e.target.value, { shouldValidate: true })}
                 />
               </Box>
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="City"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('city') || ''}
                   {...register('city', { required: true })}
                   onChange={(e) => setValue('city', e.target.value, { shouldValidate: true })}
                 />
               </Box>
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="State"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('state') || ''}
                   {...register('state', { required: true })}
                   onChange={(e) => setValue('state', e.target.value, { shouldValidate: true })}
                 />
               </Box>
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="Pincode"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('pincode') || ''}
                   {...register('pincode', { required: true })}
                   onChange={(e) => setValue('pincode', e.target.value, { shouldValidate: true })}
@@ -463,24 +455,20 @@ const WorkerOnboarding = () => {
               </Box>
 
               <Box sx={span.half}>
-                <TextField
+                <TextField slotProps={{ htmlInput: { maxLength: 12 }, inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="Aadhaar Card Number (12 digit)"
-                  inputProps={{ maxLength: 12 }}
-                  InputLabelProps={{ shrink: true }}
                   value={watch('aadhaarNumber') || ''}
                   {...register('aadhaarNumber', { required: true })}
                   onChange={(e) => setValue('aadhaarNumber', e.target.value, { shouldValidate: true })}
                 />
               </Box>
               <Box sx={span.half}>
-                <TextField
+                <TextField slotProps={{ htmlInput: { maxLength: 10 }, inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="PAN Card Number (10 digit)"
-                  inputProps={{ maxLength: 10 }}
-                  InputLabelProps={{ shrink: true }}
                   value={watch('panNumber') || ''}
                   {...register('panNumber', { required: true })}
                   onChange={(e) => setValue('panNumber', e.target.value, { shouldValidate: true })}
@@ -488,21 +476,19 @@ const WorkerOnboarding = () => {
               </Box>
 
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   fullWidth
                   label="Date of Birth"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('dob') || ''}
                   {...register('dob')}
                   onChange={(e) => setValue('dob', e.target.value, { shouldValidate: true })}
                 />
               </Box>
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   fullWidth
                   select
                   label="Gender"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('gender') || ''}
                   {...register('gender')}
                   onChange={(e) => setValue('gender', e.target.value, { shouldValidate: true })}
@@ -514,10 +500,9 @@ const WorkerOnboarding = () => {
                 </TextField>
               </Box>
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   fullWidth
                   label="Father's Name"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('fatherName') || ''}
                   {...register('fatherName')}
                   onChange={(e) => setValue('fatherName', e.target.value, { shouldValidate: true })}
@@ -533,33 +518,30 @@ const WorkerOnboarding = () => {
               </Box>
 
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="Bank Account Number"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('bankAccount') || ''}
                   {...register('bankAccount', { required: true })}
                   onChange={(e) => setValue('bankAccount', e.target.value, { shouldValidate: true })}
                 />
               </Box>
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="Bank IFSC Code"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('ifscCode') || ''}
                   {...register('ifscCode', { required: true })}
                   onChange={(e) => setValue('ifscCode', e.target.value, { shouldValidate: true })}
                 />
               </Box>
               <Box sx={span.third}>
-                <TextField
+                <TextField slotProps={{ inputLabel: { shrink: true } }}
                   required
                   fullWidth
                   label="Account Holder Name"
-                  InputLabelProps={{ shrink: true }}
                   value={watch('accountHolderName') || ''}
                   {...register('accountHolderName', { required: true })}
                   onChange={(e) => setValue('accountHolderName', e.target.value, { shouldValidate: true })}
@@ -575,7 +557,7 @@ const WorkerOnboarding = () => {
               </Box>
 
               <Box sx={span.third}>
-                <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1, fontWeight: 600 }}>
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 600 }}>
                   Profile Photo *
                 </Typography>
                 <Button variant="outlined" component="label" fullWidth sx={{ textTransform: 'none', py: 1.25 }}>
@@ -583,18 +565,18 @@ const WorkerOnboarding = () => {
                   <input type="file" hidden accept="image/*" onChange={(e) => setProfilePhotoFile(e.target.files[0])} />
                 </Button>
                 {profilePhotoFile ? (
-                  <Typography variant="caption" color="success.main" display="block" sx={{ mt: 1 }}>
+                  <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>
                     Selected: {profilePhotoFile.name}
                   </Typography>
                 ) : user?.profile?.profile_photo && (
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 1 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
                     Already uploaded.
                   </Typography>
                 )}
               </Box>
 
               <Box sx={span.third}>
-                <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1, fontWeight: 600 }}>
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 600 }}>
                   Aadhaar Card Copy *
                 </Typography>
                 <Button variant="outlined" component="label" fullWidth disabled={ocrLoading} sx={{ textTransform: 'none', py: 1.25 }}>
@@ -602,18 +584,18 @@ const WorkerOnboarding = () => {
                   <input type="file" hidden accept="image/*" onChange={handleAadhaarChange} />
                 </Button>
                 {aadhaarPhotoFile ? (
-                  <Typography variant="caption" color="success.main" display="block" sx={{ mt: 1 }}>
+                  <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>
                     Selected: {aadhaarPhotoFile.name}
                   </Typography>
                 ) : user?.profile?.aadhaar_photo && (
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 1 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
                     Already uploaded.
                   </Typography>
                 )}
               </Box>
 
               <Box sx={span.third}>
-                <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1, fontWeight: 600 }}>
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1, fontWeight: 600 }}>
                   PAN Card Copy *
                 </Typography>
                 <Button variant="outlined" component="label" fullWidth disabled={ocrLoading} sx={{ textTransform: 'none', py: 1.25 }}>
@@ -621,11 +603,11 @@ const WorkerOnboarding = () => {
                   <input type="file" hidden accept="image/*" onChange={handlePanChange} />
                 </Button>
                 {panPhotoFile ? (
-                  <Typography variant="caption" color="success.main" display="block" sx={{ mt: 1 }}>
+                  <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>
                     Selected: {panPhotoFile.name}
                   </Typography>
                 ) : user?.profile?.pan_photo && (
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 1 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
                     Already uploaded.
                   </Typography>
                 )}

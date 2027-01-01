@@ -191,9 +191,8 @@ const AdminLayout = () => {
                     {item.icon}
                   </ListItemIcon>
                   {!isCollapsed && (
-                    <ListItemText 
+                    <ListItemText slotProps={{ primary: { fontSize: '0.9rem', fontWeight: isActive ? 600 : 500 } }} 
                       primary={item.text} 
-                      primaryTypographyProps={{ fontSize: '0.9rem', fontWeight: isActive ? 600 : 500 }} 
                     />
                   )}
                 </ListItemButton>
@@ -229,7 +228,7 @@ const AdminLayout = () => {
               <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700, color: '#0F0F14' }}>
                 {user?.full_name || 'Admin User'}
               </Typography>
-              <Typography variant="caption" noWrap display="block" sx={{ color: '#6E7280' }}>
+              <Typography variant="caption" noWrap sx={{ display: 'block', color: '#6E7280' }}>
                 System Administrator
               </Typography>
             </Box>
@@ -251,7 +250,7 @@ const AdminLayout = () => {
   );
 
   return (
-    <Box display="flex" minHeight="100vh" bgcolor={tokens.colors.bg}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: tokens.colors.bg }}>
       {/* AppBar Header */}
       <AppBar
         position="fixed"
@@ -270,7 +269,7 @@ const AdminLayout = () => {
         }}
       >
         <Toolbar sx={{ justifyContent: 'space-between', px: { xs: 2, sm: 3 } }}>
-          <Box display="flex" alignItems="center">
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <IconButton
               color="inherit"
               aria-label="open drawer"
@@ -281,12 +280,12 @@ const AdminLayout = () => {
               <MenuIcon />
             </IconButton>
             <AdminPanelSettingsIcon sx={{ color: '#1A73E8', mr: 1, display: { xs: 'none', sm: 'block' } }} />
-            <Typography variant="subtitle1" fontWeight="700" sx={{ letterSpacing: '0.02em', display: { xs: 'none', sm: 'block' } }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: '700', letterSpacing: '0.02em', display: { xs: 'none', sm: 'block' } }}>
               Workizo Administrative Panel
             </Typography>
           </Box>
 
-          <Box display="flex" alignItems="center" gap={2}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             <Tooltip title="Account Panel">
               <IconButton onClick={handleMenuOpen} sx={{ p: 0 }}>
                 <Avatar
@@ -296,11 +295,7 @@ const AdminLayout = () => {
                 </Avatar>
               </IconButton>
             </Tooltip>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuClose}
-              PaperProps={{
+            <Menu slotProps={{ paper: {
                 sx: {
                   mt: 1.5,
                   minWidth: 160,
@@ -308,7 +303,10 @@ const AdminLayout = () => {
                   border: '1px solid #E5E7EB',
                   boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)',
                 }
-              }}
+              } }}
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleMenuClose}
               transformOrigin={{ horizontal: 'right', vertical: 'top' }}
               anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
             >

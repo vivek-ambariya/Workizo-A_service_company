@@ -435,7 +435,7 @@ function WorkerJobDetails() {
       description={`Service: ${booking.service_category_detail?.name} (${booking.problem_type})`}
       summary={summary}
       actions={
-        <Box display="flex" gap={1.5}>
+        <Box sx={{ display: 'flex', gap: 1.5 }}>
           <Button 
             startIcon={<ArrowBackIcon />} 
             onClick={() => navigate('/captain/dashboard')}
@@ -461,7 +461,7 @@ function WorkerJobDetails() {
       <DashboardGrid>
         {/* Left column: Stepper progress, actions milestones, billing builder, media uploads */}
         <Box sx={span.twoThirds}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             
             {/* Timeline Stepper */}
             <DashboardCard title="Service Timeline Checkpoints" subtitle="Track check-in, execution, and invoice completion">
@@ -478,7 +478,7 @@ function WorkerJobDetails() {
                           }
                         }}
                       >
-                        <Typography variant="caption" fontWeight={600}>
+                        <Typography sx={{ fontWeight: 600 }} variant="caption">
                           {step.label}
                         </Typography>
                       </StepLabel>
@@ -521,8 +521,8 @@ function WorkerJobDetails() {
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                       Scan or enter the verification check-in QR token generated on the Customer's app to unlock the service:
                     </Typography>
-                    <Grid container spacing={2} alignItems="center">
-                      <Grid item xs>
+                    <Grid sx={{ alignItems: 'center' }} container spacing={2}>
+                      <Grid size={{ xs: 'grow' }}>
                         <TextField
                           fullWidth
                           label="Enter Customer QR Value"
@@ -531,7 +531,7 @@ function WorkerJobDetails() {
                           onChange={(e) => setQrCodeInput(e.target.value)}
                         />
                       </Grid>
-                      <Grid item>
+                      <Grid>
                         <Button
                           variant="contained"
                           onClick={handleVerifyQR}
@@ -583,20 +583,20 @@ function WorkerJobDetails() {
                 )}
 
                 {booking.status === 'repair_completed' && !existingBill && (
-                  <Typography variant="body2" color="warning.main" fontWeight="700">
+                  <Typography sx={{ fontWeight: '700' }} variant="body2" color="warning.main">
                     Work complete. Please fill out parts & labour fee below to compile the invoice and seek payment.
                   </Typography>
                 )}
 
                 {booking.status === 'waiting_approval' && (
-                  <Typography variant="body2" color="info.main" fontWeight="700" sx={{ display: 'flex', alignItems: 'center' }}>
+                  <Typography variant="body2" color="info.main" sx={{ fontWeight: '700', display: 'flex', alignItems: 'center' }}>
                     <CheckCircleIcon sx={{ mr: 1 }} /> Invoice generated. Awaiting customer confirmation/payout.
                   </Typography>
                 )}
 
                 {booking.status === 'WAITING_FOR_CASH_CONFIRMATION' && (
-                  <Box display="flex" flexDirection="column" gap={2} sx={{ width: '100%' }}>
-                    <Typography variant="body2" color="warning.main" fontWeight="700" sx={{ display: 'flex', alignItems: 'center' }}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, width: '100%' }}>
+                    <Typography variant="body2" color="warning.main" sx={{ fontWeight: '700', display: 'flex', alignItems: 'center' }}>
                       <CheckCircleIcon sx={{ mr: 1 }} /> Cash Payment Pending from Customer (₹{existingBill?.grand_total || 'N/A'}).
                     </Typography>
                     <Button
@@ -612,9 +612,9 @@ function WorkerJobDetails() {
                 )}
 
                 {booking.status === 'ready_to_complete' && (
-                  <Box display="flex" flexDirection="column" gap={2} sx={{ width: '100%' }}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, width: '100%' }}>
                     <Box sx={{ p: 2, bgcolor: 'rgba(22,163,74,0.08)', borderRadius: '12px', border: '1px solid rgba(22,163,74,0.2)' }}>
-                      <Typography variant="subtitle2" fontWeight={800} color="success.main" sx={{ display: 'flex', alignItems: 'center', mb: 0.5 }}>
+                      <Typography variant="subtitle2" color="success.main" sx={{ fontWeight: 800, display: 'flex', alignItems: 'center', mb: 0.5 }}>
                         <CheckCircleIcon sx={{ mr: 1, fontSize: 20 }} /> Online Payment Received (₹{existingBill?.grand_total || 'N/A'})
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
@@ -635,7 +635,7 @@ function WorkerJobDetails() {
                 )}
 
                 {booking.status === 'completed' && (
-                  <Typography variant="body1" fontWeight={700} color="success.main" sx={{ display: 'flex', alignItems: 'center' }}>
+                  <Typography variant="body1" color="success.main" sx={{ fontWeight: 700, display: 'flex', alignItems: 'center' }}>
                     <CheckCircleIcon sx={{ mr: 1 }} /> Job runs verified & completed successfully. Payout confirmed.
                   </Typography>
                 )}
@@ -647,7 +647,7 @@ function WorkerJobDetails() {
               <DashboardCard title="Compile Service Invoice Bill" subtitle="Log labor charges, promo discount, and spare parts used">
                 <Box sx={{ mt: 1 }}>
                   <Grid container spacing={3} sx={{ mb: 3 }}>
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <TextField
                         fullWidth
                         label="Labour / Service Charges (₹)"
@@ -656,7 +656,7 @@ function WorkerJobDetails() {
                         onChange={(e) => setLabourCharges(e.target.value)}
                       />
                     </Grid>
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <TextField
                         fullWidth
                         label="Discount amount if any (₹)"
@@ -672,8 +672,8 @@ function WorkerJobDetails() {
                   </Typography>
 
                   {spareParts.map((part, index) => (
-                    <Grid container spacing={2} key={index} alignItems="center" sx={{ mb: 2 }}>
-                      <Grid item xs={6} sm={7}>
+                    <Grid container spacing={2} key={index} sx={{ alignItems: 'center', mb: 2 }}>
+                      <Grid size={{ xs: 6, sm: 7 }}>
                         <TextField
                           fullWidth
                           label="Part Description Name"
@@ -681,7 +681,7 @@ function WorkerJobDetails() {
                           onChange={(e) => handlePartChange(index, 'part_name', e.target.value)}
                         />
                       </Grid>
-                      <Grid item xs={3} sm={2}>
+                      <Grid size={{ xs: 3, sm: 2 }}>
                         <TextField
                           fullWidth
                           label="Qty"
@@ -690,7 +690,7 @@ function WorkerJobDetails() {
                           onChange={(e) => handlePartChange(index, 'quantity', e.target.value)}
                         />
                       </Grid>
-                      <Grid item xs={3} sm={2}>
+                      <Grid size={{ xs: 3, sm: 2 }}>
                         <TextField
                           fullWidth
                           label="Price (₹)"
@@ -700,7 +700,7 @@ function WorkerJobDetails() {
                         />
                       </Grid>
                       {spareParts.length > 1 && (
-                        <Grid item xs={12} sm={1}>
+                        <Grid size={{ xs: 12, sm: 1 }}>
                           <IconButton color="error" onClick={() => handleRemovePart(index)}>
                             <RemoveCircleOutlinedIcon />
                           </IconButton>
@@ -726,7 +726,7 @@ function WorkerJobDetails() {
                     Select Supplier Invoice File
                     <input type="file" hidden accept="image/*,application/pdf" onChange={(e) => setSupplierInvoice(e.target.files[0])} />
                   </Button>
-                  {supplierInvoice && <Typography variant="caption" color="success.main" display="block" sx={{ mb: 3 }}>{supplierInvoice.name}</Typography>}
+                  {supplierInvoice && <Typography variant="caption" color="success.main" sx={{ display: 'block', mb: 3 }}>{supplierInvoice.name}</Typography>}
 
                   <Button
                     fullWidth
@@ -745,7 +745,7 @@ function WorkerJobDetails() {
             {existingBill && (
               <DashboardCard title="Service Invoice Preview" subtitle={`Status: ${existingBill.is_approved ? 'APPROVED & PAID' : 'AWAITING CUSTOMER CONFIRMATION'}`}>
                 <Box sx={{ mt: 1 }}>
-                  <Typography variant="h5" fontWeight={700} sx={{ mb: 2, fontFamily: 'Outfit, sans-serif' }}>
+                  <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, fontFamily: 'Outfit, sans-serif' }}>
                     Grand Total Invoice: ₹{existingBill.grand_total}
                   </Typography>
                   <Button
@@ -764,49 +764,49 @@ function WorkerJobDetails() {
               <DashboardCard title="Service Media Documentation" subtitle="Upload stage proofs for safety and transparency checks">
                 <Box sx={{ mt: 2 }}>
                   <Grid container spacing={3} sx={{ mb: 3 }}>
-                    <Grid item xs={12} sm={6}>
-                      <Typography variant="caption" fontWeight={600} color="text.secondary" display="block" sx={{ mb: 1 }}>Before Repair Photo</Typography>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 1 }}>Before Repair Photo</Typography>
                       <Button variant="outlined" component="label" fullWidth startIcon={<CloudUploadIcon />} sx={{ textTransform: 'none', borderRadius: `${tokens.borderRadiusSm}px` }}>
                         Upload Before Photo
                         <input type="file" hidden accept="image/*" onChange={(e) => setBeforePhoto(e.target.files[0])} />
                       </Button>
-                      {beforePhoto && <Typography variant="caption" color="success.main" display="block">{beforePhoto.name}</Typography>}
+                      {beforePhoto && <Typography sx={{ display: 'block' }} variant="caption" color="success.main">{beforePhoto.name}</Typography>}
                     </Grid>
 
-                    <Grid item xs={12} sm={6}>
-                      <Typography variant="caption" fontWeight={600} color="text.secondary" display="block" sx={{ mb: 1 }}>After Repair Photo</Typography>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 1 }}>After Repair Photo</Typography>
                       <Button variant="outlined" component="label" fullWidth startIcon={<CloudUploadIcon />} sx={{ textTransform: 'none', borderRadius: `${tokens.borderRadiusSm}px` }}>
                         Upload After Photo
                         <input type="file" hidden accept="image/*" onChange={(e) => setAfterPhoto(e.target.files[0])} />
                       </Button>
-                      {afterPhoto && <Typography variant="caption" color="success.main" display="block">{afterPhoto.name}</Typography>}
+                      {afterPhoto && <Typography sx={{ display: 'block' }} variant="caption" color="success.main">{afterPhoto.name}</Typography>}
                     </Grid>
 
-                    <Grid item xs={12} sm={6}>
-                      <Typography variant="caption" fontWeight={600} color="text.secondary" display="block" sx={{ mb: 1 }}>Spare Part Photo</Typography>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 1 }}>Spare Part Photo</Typography>
                       <Button variant="outlined" component="label" fullWidth startIcon={<CloudUploadIcon />} sx={{ textTransform: 'none', borderRadius: `${tokens.borderRadiusSm}px` }}>
                         Upload Parts Photo
                         <input type="file" hidden accept="image/*" onChange={(e) => setSparePartPhoto(e.target.files[0])} />
                       </Button>
-                      {sparePartPhoto && <Typography variant="caption" color="success.main" display="block">{sparePartPhoto.name}</Typography>}
+                      {sparePartPhoto && <Typography sx={{ display: 'block' }} variant="caption" color="success.main">{sparePartPhoto.name}</Typography>}
                     </Grid>
 
-                    <Grid item xs={12} sm={6}>
-                      <Typography variant="caption" fontWeight={600} color="text.secondary" display="block" sx={{ mb: 1 }}>Supplier Invoice Copy</Typography>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 1 }}>Supplier Invoice Copy</Typography>
                       <Button variant="outlined" component="label" fullWidth startIcon={<CloudUploadIcon />} sx={{ textTransform: 'none', borderRadius: `${tokens.borderRadiusSm}px` }}>
                         Upload Invoice Image
                         <input type="file" hidden accept="image/*" onChange={(e) => setInvoicePhoto(e.target.files[0])} />
                       </Button>
-                      {invoicePhoto && <Typography variant="caption" color="success.main" display="block">{invoicePhoto.name}</Typography>}
+                      {invoicePhoto && <Typography sx={{ display: 'block' }} variant="caption" color="success.main">{invoicePhoto.name}</Typography>}
                     </Grid>
 
-                    <Grid item xs={12}>
-                      <Typography variant="caption" fontWeight={600} color="text.secondary" display="block" sx={{ mb: 1 }}>Optional Video (MP4/MOV)</Typography>
+                    <Grid size={{ xs: 12 }}>
+                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 1 }}>Optional Video (MP4/MOV)</Typography>
                       <Button variant="outlined" component="label" fullWidth startIcon={<CloudUploadIcon />} sx={{ textTransform: 'none', borderRadius: `${tokens.borderRadiusSm}px` }}>
                         Upload Diagnostic Video
                         <input type="file" hidden accept="video/*" onChange={(e) => setOptionalVideo(e.target.files[0])} />
                       </Button>
-                      {optionalVideo && <Typography variant="caption" color="success.main" display="block">{optionalVideo.name}</Typography>}
+                      {optionalVideo && <Typography sx={{ display: 'block' }} variant="caption" color="success.main">{optionalVideo.name}</Typography>}
                     </Grid>
                   </Grid>
 
@@ -826,12 +826,12 @@ function WorkerJobDetails() {
 
         {/* Right column: Customer Contact Details, Workshop Tokens, Major repair requests */}
         <Box sx={span.oneThird}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             
             {/* Customer Details Contact Card */}
             <DashboardCard title="Customer Contact Details" subtitle="Contact coordinates for customer location">
               <Box sx={{ mt: 1 }}>
-                <Typography variant="subtitle1" fontWeight={700}>
+                <Typography sx={{ fontWeight: 700 }} variant="subtitle1">
                   {booking.customer?.full_name}
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -841,7 +841,7 @@ function WorkerJobDetails() {
                   Address: <b>{booking.address}, {booking.city}, {booking.state} - {booking.pincode}</b>
                 </Typography>
 
-                <Box display="flex" gap={2} sx={{ mt: 3 }}>
+                <Box sx={{ display: 'flex', gap: 2, mt: 3 }}>
                   <Button
                     fullWidth
                     variant="outlined"
@@ -880,7 +880,7 @@ function WorkerJobDetails() {
             {/* Problem Description Callout */}
             <DashboardCard title="Problem Statement" subtitle="Original customer ticket details">
               <Box sx={{ p: 2, bgcolor: tokens.colors.bg, borderRadius: `${tokens.borderRadiusSm}px` }}>
-                <Typography variant="body2" fontWeight="700">
+                <Typography sx={{ fontWeight: '700' }} variant="body2">
                   {booking.problem_description || 'No detailed explanation provided.'}
                 </Typography>
               </Box>
@@ -920,9 +920,9 @@ function WorkerJobDetails() {
                   {booking.repair_token && (
                     <Box sx={{ p: 2, bgcolor: tokens.colors.accentLight, borderRadius: `${tokens.borderRadiusSm}px`, border: '1px solid rgba(26, 115, 232, 0.15)' }}>
                       <Typography variant="caption" color="text.secondary">Active Token ID:</Typography>
-                      <Typography variant="body2" fontWeight={700}>{booking.repair_token.token_number}</Typography>
+                      <Typography sx={{ fontWeight: 700 }} variant="body2">{booking.repair_token.token_number}</Typography>
                       <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: 'block' }}>Milestone:</Typography>
-                      <Typography variant="body2" fontWeight={700} sx={{ textTransform: 'uppercase', color: tokens.colors.accent }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, textTransform: 'uppercase', color: tokens.colors.accent }}>
                         {booking.repair_token.status.replace('_', ' ')}
                       </Typography>
                     </Box>
@@ -960,17 +960,17 @@ function WorkerJobDetails() {
 
                   {booking.major_repairs && booking.major_repairs.length > 0 && (
                     <Box sx={{ mt: 2 }}>
-                      <Typography variant="caption" fontWeight={600} color="text.secondary">Submitted Estimates Log:</Typography>
+                      <Typography sx={{ fontWeight: 600 }} variant="caption" color="text.secondary">Submitted Estimates Log:</Typography>
                       <List disablePadding sx={{ mt: 1 }}>
                         {booking.major_repairs.map((rep) => (
                           <ListItem key={rep.id} sx={{ px: 0, py: 1 }} divider>
-                            <ListItemText primary={rep.reason} secondary={`Estimate: ₹${rep.estimated_cost}`} primaryTypographyProps={{ fontSize: '0.85rem', fontWeight: 600 }} />
+                            <ListItemText slotProps={{ primary: { fontSize: '0.85rem', fontWeight: 600 } }} primary={rep.reason} secondary={`Estimate: ₹${rep.estimated_cost}`} />
                             <Box sx={{ 
                               px: 1, py: 0.25, borderRadius: '4px',
                               bgcolor: rep.status === 'approved' ? 'rgba(22, 163, 74, 0.08)' : rep.status === 'rejected' ? 'rgba(220, 38, 38, 0.08)' : 'rgba(217, 119, 6, 0.08)',
                               border: rep.status === 'approved' ? '1px solid rgba(22, 163, 74, 0.15)' : rep.status === 'rejected' ? '1px solid rgba(220, 38, 38, 0.15)' : '1px solid rgba(217, 119, 6, 0.15)'
                             }}>
-                              <Typography variant="caption" fontWeight={700} color={rep.status === 'approved' ? 'success.main' : rep.status === 'rejected' ? 'error.main' : 'warning.main'}>
+                              <Typography sx={{ fontWeight: 700 }} variant="caption" color={rep.status === 'approved' ? 'success.main' : rep.status === 'rejected' ? 'error.main' : 'warning.main'}>
                                 {rep.status.toUpperCase()}
                               </Typography>
                             </Box>
@@ -987,10 +987,9 @@ function WorkerJobDetails() {
       </DashboardGrid>
 
       {/* Cancel Warning Modal */}
-      <Dialog 
+      <Dialog slotProps={{ paper: { style: { borderRadius: `${tokens.borderRadius}px` } } }} 
         open={cancelWarningOpen} 
         onClose={() => setCancelWarningOpen(false)}
-        PaperProps={{ style: { borderRadius: `${tokens.borderRadius}px` } }}
       >
         <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontWeight: 600 }}>
           ⚠️ Cancel Job Warning
@@ -1011,10 +1010,9 @@ function WorkerJobDetails() {
       </Dialog>
 
       {/* Confirm Cash Received Dialog */}
-      <Dialog
+      <Dialog slotProps={{ paper: { style: { borderRadius: `${tokens.borderRadius}px`, padding: '8px' } } }}
         open={confirmCashDialogOpen}
         onClose={() => !confirmingCash && setConfirmCashDialogOpen(false)}
-        PaperProps={{ style: { borderRadius: `${tokens.borderRadius}px`, padding: '8px' } }}
       >
         <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700 }}>
           Confirm Cash Payment

@@ -202,9 +202,8 @@ const CaptainLayout = () => {
                     {item.icon}
                   </ListItemIcon>
                   {!isCollapsed && (
-                    <ListItemText 
+                    <ListItemText slotProps={{ primary: { fontSize: '0.95rem', fontWeight: isActive ? 600 : 500 } }} 
                       primary={item.text} 
-                      primaryTypographyProps={{ fontSize: '0.95rem', fontWeight: isActive ? 600 : 500 }} 
                     />
                   )}
                 </ListItemButton>
@@ -241,7 +240,7 @@ const CaptainLayout = () => {
               <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>
                 {user?.full_name}
               </Typography>
-              <Typography variant="caption" color="text.secondary" noWrap display="block" sx={{ color: '#888888' }}>
+              <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block', color: '#888888' }}>
                 Captain
               </Typography>
             </Box>
@@ -263,7 +262,7 @@ const CaptainLayout = () => {
   );
 
   return (
-    <Box display="flex" minHeight="100vh" bgcolor="#FAFAFB">
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#FAFAFB' }}>
       {/* AppBar Header */}
       <AppBar
         position="fixed"
@@ -282,7 +281,7 @@ const CaptainLayout = () => {
         }}
       >
         <Toolbar sx={{ justifyContent: 'space-between', px: { xs: 2, sm: 3 } }}>
-          <Box display="flex" alignItems="center" gap={1}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <IconButton
               color="inherit"
               aria-label="open drawer"
@@ -315,7 +314,7 @@ const CaptainLayout = () => {
                     />
                   }
                   label={
-                    <Box display="flex" alignItems="center">
+                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
                       <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.85rem' }}>
                         {isOnline ? 'ONLINE' : 'OFFLINE'}
                       </Typography>
@@ -333,7 +332,7 @@ const CaptainLayout = () => {
             </Tooltip>
           </Box>
 
-          <Box display="flex" alignItems="center" gap={2}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             {/* Wallet quick balance */}
             <Box 
               sx={{ 
@@ -371,11 +370,7 @@ const CaptainLayout = () => {
                 {user?.full_name?.charAt(0).toUpperCase()}
               </Avatar>
             </IconButton>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuClose}
-              PaperProps={{
+            <Menu slotProps={{ paper: {
                 sx: {
                   mt: 1.5,
                   minWidth: 160,
@@ -383,7 +378,10 @@ const CaptainLayout = () => {
                   border: '1px solid #E5E7EB',
                   boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)',
                 }
-              }}
+              } }}
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleMenuClose}
               transformOrigin={{ horizontal: 'right', vertical: 'top' }}
               anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
             >

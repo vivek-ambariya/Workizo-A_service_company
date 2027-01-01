@@ -1246,9 +1246,9 @@ const SplineLanding = () => {
             </Typography>
           </Box>
 
-          <Grid container spacing={4} justifyContent="center" alignItems="stretch">
+          <Grid sx={{ justifyContent: 'center', alignItems: 'stretch' }} container spacing={4}>
             {/* Card 1: Ambariya Vivek */}
-            <Grid item xs={12} md={6} className="spline-team-card-left" sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Grid size={{ xs: 12, md: 6 }} className="spline-team-card-left" sx={{ display: 'flex', justifyContent: 'center' }}>
               <Card
                 sx={{
                   p: 4,
@@ -1475,7 +1475,7 @@ const SplineLanding = () => {
             </Grid>
 
             {/* Card 2: Ved Goyani */}
-            <Grid item xs={12} md={6} className="spline-team-card-right" sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Grid size={{ xs: 12, md: 6 }} className="spline-team-card-right" sx={{ display: 'flex', justifyContent: 'center' }}>
               <Card
                 sx={{
                   p: 4,

@@ -16,17 +16,17 @@ const ActivityList = ({ items = [], emptyMessage = 'No activity yet.' }) => {
       {items.map((item, idx) => (
         <React.Fragment key={item.id ?? idx}>
           <ListItem sx={{ px: 0, py: 1.5, alignItems: 'flex-start' }}>
-            <ListItemText
+            <ListItemText slotProps={{ primary: { fontWeight: 600, variant: 'body2' } }}
               primary={item.title}
               secondary={
                 <>
                   {item.description && (
-                    <Typography component="span" variant="caption" color="text.secondary" display="block">
+                    <Typography sx={{ display: 'block' }} component="span" variant="caption" color="text.secondary">
                       {item.description}
                     </Typography>
                   )}
                   {item.time && (
-                    <Typography component="span" variant="caption" color="text.disabled" display="block" sx={{ mt: 0.25 }}>
+                    <Typography component="span" variant="caption" color="text.disabled" sx={{ display: 'block', mt: 0.25 }}>
                       {typeof item.time === 'string'
                         ? item.time
                         : new Date(item.time).toLocaleString()}
@@ -34,7 +34,6 @@ const ActivityList = ({ items = [], emptyMessage = 'No activity yet.' }) => {
                   )}
                 </>
               }
-              primaryTypographyProps={{ fontWeight: 600, variant: 'body2' }}
             />
             {item.badge && <Box sx={{ flexShrink: 0, ml: 1 }}>{item.badge}</Box>}
           </ListItem>

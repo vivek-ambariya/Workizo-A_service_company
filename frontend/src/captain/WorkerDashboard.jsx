@@ -319,8 +319,8 @@ function WorkerDashboard() {
                 />
               }
               label={
-                <Box display="flex" alignItems="center">
-                  <Typography variant="subtitle2" fontWeight={700}>
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                  <Typography sx={{ fontWeight: 700 }} variant="subtitle2">
                     {online ? 'ONLINE' : 'OFFLINE'}
                   </Typography>
                   {online && (
@@ -351,7 +351,7 @@ function WorkerDashboard() {
       <DashboardGrid>
         {/* Left Section: Active Job Offer & Performance Graph */}
         <Box sx={span.twoThirds}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             
             {/* Active Job Callout */}
             {activeJob && (
@@ -362,7 +362,7 @@ function WorkerDashboard() {
               >
                 <Box sx={{ mt: 2, display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <Box sx={{ p: 2.5, bgcolor: tokens.colors.bg, borderRadius: `${tokens.borderRadiusSm}px` }}>
-                    <Typography variant="subtitle1" fontWeight={700}>
+                    <Typography sx={{ fontWeight: 700 }} variant="subtitle1">
                       Customer: {activeJob.customer?.full_name}
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -390,14 +390,14 @@ function WorkerDashboard() {
             >
               {!online ? (
                 <Box sx={{ py: 6, textAlign: 'center' }}>
-                  <Typography variant="subtitle1" fontWeight={600}>You are Offline</Typography>
+                  <Typography sx={{ fontWeight: 600 }} variant="subtitle1">You are Offline</Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
                     Toggle your status to ONLINE in the top banner to start receiving client request cards.
                   </Typography>
                 </Box>
               ) : availableBookings.length === 0 ? (
                 <Box sx={{ py: 6, textAlign: 'center' }}>
-                  <Typography variant="subtitle1" fontWeight={600}>No bookings nearby</Typography>
+                  <Typography sx={{ fontWeight: 600 }} variant="subtitle1">No bookings nearby</Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
                     Listening for real customer service requests matching your skill category...
                   </Typography>
@@ -405,7 +405,7 @@ function WorkerDashboard() {
               ) : (
                 <Grid container spacing={2} sx={{ mt: 1 }}>
                   {availableBookings.map((b) => (
-                    <Grid item xs={12} sm={6} key={b.id}>
+                    <Grid size={{ xs: 12, sm: 6 }} key={b.id}>
                       <Box sx={{
                         p: 3, 
                         borderRadius: `${tokens.borderRadius}px`, 
@@ -421,17 +421,17 @@ function WorkerDashboard() {
                           borderColor: tokens.colors.accent,
                         }
                       }}>
-                        <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                          <Typography variant="caption" color="textSecondary" fontWeight={700}>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
+                          <Typography sx={{ fontWeight: 700 }} variant="caption" color="textSecondary">
                             Booking ID: #{b.id}
                           </Typography>
                         </Box>
 
-                        <Typography variant="subtitle1" fontWeight={800} color="primary" sx={{ mb: 1 }}>
+                        <Typography variant="subtitle1" color="primary" sx={{ fontWeight: 800, mb: 1 }}>
                           {b.customer?.full_name}
                         </Typography>
 
-                        <Box display="flex" flexDirection="column" gap={0.75} sx={{ mb: 2 }}>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75, mb: 2 }}>
                           <Typography variant="body2" color="text.secondary">
                             Service Category: <span style={{ fontWeight: 700, color: tokens.colors.primary }}>{b.service_category_detail?.name}</span>
                           </Typography>
@@ -450,13 +450,13 @@ function WorkerDashboard() {
                         </Box>
                         
                         <Box sx={{ p: 1.5, mb: 2, bgcolor: tokens.colors.bg, borderRadius: `${tokens.borderRadiusSm}px` }}>
-                          <Typography variant="caption" color="text.secondary" display="block">Problem Summary:</Typography>
-                          <Typography variant="body2" fontWeight="700">{b.problem_type}</Typography>
+                          <Typography sx={{ display: 'block' }} variant="caption" color="text.secondary">Problem Summary:</Typography>
+                          <Typography sx={{ fontWeight: '700' }} variant="body2">{b.problem_type}</Typography>
                         </Box>
 
                         <Divider sx={{ my: 2 }} />
 
-                        <Box display="flex" gap={2}>
+                        <Box sx={{ display: 'flex', gap: 2 }}>
                           <Button
                             fullWidth
                             variant="outlined"
@@ -502,12 +502,12 @@ function WorkerDashboard() {
 
         {/* Right Section: Sidebar Settlement Wallet & Stats */}
         <Box sx={span.oneThird}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             
             {/* Wallet Balance Card */}
             <DashboardCard title="Settlement Wallet" subtitle="Total complete earnings balance">
               <Box sx={{ py: 1 }}>
-                <Typography variant="h3" fontWeight={700} sx={{ fontFamily: 'Outfit, sans-serif', letterSpacing: '-0.03em' }}>
+                <Typography variant="h3" sx={{ fontWeight: 700, fontFamily: 'Outfit, sans-serif', letterSpacing: '-0.03em' }}>
                   ₹{stats?.wallet_balance}
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
@@ -516,7 +516,7 @@ function WorkerDashboard() {
                 
                 <Divider sx={{ my: 2.5 }} />
 
-                <Box display="flex" flexDirection="column" gap={2}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <Button
                     fullWidth
                     variant="contained"
@@ -534,25 +534,25 @@ function WorkerDashboard() {
               <List disablePadding>
                 <ListItem sx={{ px: 0, py: 1.5 }} divider>
                   <ListItemText primary="Acceptance Rate" secondary="Percentage of matching jobs accepted" />
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     {stats?.acceptance_rate}%
                   </Typography>
                 </ListItem>
                 <ListItem sx={{ px: 0, py: 1.5 }} divider>
                   <ListItemText primary="Completion Rate" secondary="Percentage of accepted jobs completed" />
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     {stats?.completion_rate}%
                   </Typography>
                 </ListItem>
                 <ListItem sx={{ px: 0, py: 1.5 }} divider>
                   <ListItemText primary="Pending Assignments" secondary="Services waiting repair actions" />
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     {stats?.pending_jobs}
                   </Typography>
                 </ListItem>
                 <ListItem sx={{ px: 0, py: 1.5 }}>
                   <ListItemText primary="Completed Work" secondary="Total customer orders settled" />
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     {stats?.completed_jobs}
                   </Typography>
                 </ListItem>
@@ -567,11 +567,9 @@ function WorkerDashboard() {
                 ) : (
                   stats?.recent_activity?.slice(0, 5).map((act, index) => (
                     <ListItem key={index} sx={{ px: 0, py: 1.25 }} divider={index < 4}>
-                      <ListItemText
+                      <ListItemText slotProps={{ primary: { fontSize: '0.85rem', fontWeight: 600 }, secondary: { fontSize: '0.75rem' } }}
                         primary={act.action}
                         secondary={act.time}
-                        primaryTypographyProps={{ fontSize: '0.85rem', fontWeight: 600 }}
-                        secondaryTypographyProps={{ fontSize: '0.75rem' }}
                       />
                     </ListItem>
                   ))

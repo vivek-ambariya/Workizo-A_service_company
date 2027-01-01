@@ -69,7 +69,7 @@ const ForgotPassword = () => {
           {loading ? <CircularProgress size={24} color="inherit" /> : 'Send Reset Link'}
         </Button>
 
-        <Box display="flex" justifyContent="center">
+        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
           <Link component={RouterLink} to="/" color="primary" fontWeight={600}>
             Back to Home
           </Link>

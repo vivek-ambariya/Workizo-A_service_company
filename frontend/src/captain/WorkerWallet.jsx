@@ -129,7 +129,7 @@ function WorkerWallet() {
       <DashboardGrid>
         {/* Left Column: Balance Card & Timelines */}
         <Box sx={span.oneThird}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             
             {/* Withdrawal Card */}
             <DashboardCard title="Bank Payout Transfer" subtitle="Instantly transfer wallet funds into your bank account">
@@ -162,19 +162,19 @@ function WorkerWallet() {
               <List disablePadding>
                 <ListItem sx={{ px: 0, py: 1.25 }} divider>
                   <ListItemText primary="Today's Earnings" />
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     ₹{stats?.today_earnings}
                   </Typography>
                 </ListItem>
                 <ListItem sx={{ px: 0, py: 1.25 }} divider>
                   <ListItemText primary="Weekly Earnings" />
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     ₹{stats?.weekly_earnings}
                   </Typography>
                 </ListItem>
                 <ListItem sx={{ px: 0, py: 1.25 }}>
                   <ListItemText primary="Monthly Earnings" />
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography sx={{ fontWeight: 700 }} variant="body2">
                     ₹{stats?.monthly_earnings}
                   </Typography>
                 </ListItem>
@@ -196,14 +196,12 @@ function WorkerWallet() {
                 wallet?.transactions?.map((txn, index) => (
                   <React.Fragment key={txn.id}>
                     <ListItem sx={{ py: 2, px: 0 }}>
-                      <ListItemText
+                      <ListItemText slotProps={{ primary: { fontWeight: 600, variant: 'body2' } }}
                         primary={txn.description}
-                        primaryTypographyProps={{ fontWeight: 600, variant: 'body2' }}
                         secondary={new Date(txn.created_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}
                       />
-                      <Typography 
+                      <Typography sx={{ fontWeight: 700 }} 
                         variant="body1" 
-                        fontWeight={700} 
                         color={txn.transaction_type === 'credit' ? 'success.main' : 'error.main'}
                       >
                         {txn.transaction_type === 'credit' ? '+' : '-'}₹{txn.amount}
@@ -219,10 +217,9 @@ function WorkerWallet() {
       </DashboardGrid>
 
       {/* Payout Withdrawal Dialog */}
-      <Dialog 
+      <Dialog slotProps={{ paper: { style: { borderRadius: `${tokens.borderRadius}px`, padding: '8px' } } }} 
         open={withdrawModalOpen} 
         onClose={() => !withdrawing && setWithdrawModalOpen(false)}
-        PaperProps={{ style: { borderRadius: `${tokens.borderRadius}px`, padding: '8px' } }}
       >
         <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontWeight: 600 }}>
           Execute Bank Payout Transfer

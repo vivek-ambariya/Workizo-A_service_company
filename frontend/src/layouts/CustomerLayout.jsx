@@ -66,7 +66,7 @@ const CustomerLayout = () => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" minHeight="100vh" bgcolor="#FAFAFB">
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#FAFAFB' }}>
       {/* Glassmorphic Navbar */}
       <AppBar
         position="sticky"
@@ -79,7 +79,7 @@ const CustomerLayout = () => {
         }}
       >
         <Container maxWidth="xl">
-          <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
+          <Toolbar disableGutters sx={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, py: { xs: 1, md: 0 } }}>
             {/* Branding Logo */}
             <Box
               onClick={() => navigate('/home')}
@@ -117,7 +117,7 @@ const CustomerLayout = () => {
             </Box>
 
             {/* Nav Menu Actions */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', minWidth: 0, gap: { xs: 0.5, md: 1.5 } }}>
               <Button
                 variant="text"
                 color="inherit"
@@ -212,11 +212,7 @@ const CustomerLayout = () => {
                     </IconButton>
                   </Tooltip>
 
-                  <Menu
-                    anchorEl={anchorEl}
-                    open={Boolean(anchorEl)}
-                    onClose={handleMenuClose}
-                    PaperProps={{
+                  <Menu slotProps={{ paper: {
                       sx: {
                         mt: 1.5,
                         minWidth: 180,
@@ -224,15 +220,18 @@ const CustomerLayout = () => {
                         border: '1px solid #E5E7EB',
                         boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)',
                       }
-                    }}
+                    } }}
+                    anchorEl={anchorEl}
+                    open={Boolean(anchorEl)}
+                    onClose={handleMenuClose}
                     transformOrigin={{ horizontal: 'right', vertical: 'top' }}
                     anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
                   >
                     <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid #E5E7EB' }}>
-                      <Typography variant="subtitle2" noWrap fontWeight={700}>
+                      <Typography sx={{ fontWeight: 700 }} variant="subtitle2" noWrap>
                         {user.full_name}
                       </Typography>
-                      <Typography variant="caption" color="text.secondary" noWrap display="block">
+                      <Typography sx={{ display: 'block' }} variant="caption" color="text.secondary" noWrap>
                         {user.email}
                       </Typography>
                     </Box>
@@ -365,7 +364,7 @@ const CustomerLayout = () => {
 
             {/* Column 2: Quick Links */}
             <Box sx={{ flex: '1 1 150px', minWidth: '150px', maxWidth: '200px' }}>
-              <Typography variant="subtitle1" fontWeight={600} sx={{ color: '#ffffff', mb: 2.5, fontFamily: 'Outfit' }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#ffffff', mb: 2.5, fontFamily: 'Outfit' }}>
                 Quick Links
               </Typography>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -419,7 +418,7 @@ const CustomerLayout = () => {
 
             {/* Column 3: Services */}
             <Box sx={{ flex: '1 1 150px', minWidth: '150px', maxWidth: '200px' }}>
-              <Typography variant="subtitle1" fontWeight={600} sx={{ color: '#ffffff', mb: 2.5, fontFamily: 'Outfit' }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#ffffff', mb: 2.5, fontFamily: 'Outfit' }}>
                 Services
               </Typography>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -467,7 +466,7 @@ const CustomerLayout = () => {
 
             {/* Column 4: Contact Us */}
             <Box sx={{ flex: '1 1 250px', minWidth: '220px', maxWidth: '300px' }}>
-              <Typography variant="subtitle1" fontWeight={600} sx={{ color: '#ffffff', mb: 2.5, fontFamily: 'Outfit' }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#ffffff', mb: 2.5, fontFamily: 'Outfit' }}>
                 Contact Us
               </Typography>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>

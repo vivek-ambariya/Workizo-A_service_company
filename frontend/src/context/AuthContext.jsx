@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useEffect, useContext, useCallback, useRef } from 'react';
 import api from '../services/api';
 import toast from 'react-hot-toast';
 
@@ -7,6 +7,7 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const loggingOutRef = useRef(false);
 
   // Initialize Auth state from localStorage
   useEffect(() => {
@@ -128,22 +129,28 @@ export const AuthProvider = ({ children }) => {
     setUser(updated);
   };
 
-  // Logout Function
-  const logout = async () => {
-    const refresh = localStorage.getItem('refresh_token');
-    if (refresh) {
-      try {
-        await api.post('accounts/logout/', { refresh });
-      } catch (err) {
-        console.error("Logout request failed on backend", err);
+  // Logout Function (stable identity; ignores a second call while one is in flight)
+  const logout = useCallback(async () => {
+    if (loggingOutRef.current) return;
+    loggingOutRef.current = true;
+    try {
+      const refresh = localStorage.getItem('refresh_token');
+      if (refresh) {
+        try {
+          await api.post('accounts/logout/', { refresh });
+        } catch (err) {
+          console.error("Logout request failed on backend", err);
+        }
       }
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('refresh_token');
+      localStorage.removeItem('user');
+      setUser(null);
+      toast.success('Logged out successfully');
+    } finally {
+      loggingOutRef.current = false;
     }
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
-    localStorage.removeItem('user');
-    setUser(null);
-    toast.success('Logged out successfully');
-  };
+  }, []);
 
   const value = {
     user,

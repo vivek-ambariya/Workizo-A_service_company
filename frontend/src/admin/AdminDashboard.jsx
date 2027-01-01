@@ -193,7 +193,7 @@ const DashboardView = ({ hideHeader }) => {
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: `${tokens.sectionGap}px` }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Dashboard
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -311,8 +311,8 @@ const DashboardView = ({ hideHeader }) => {
                     {act.type.includes('payment') ? <PaymentIcon sx={{ fontSize: 20 }} /> : <HandymanIcon sx={{ fontSize: 20 }} />}
                   </Avatar>
                   <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                    <Typography variant="body2" fontWeight="700" noWrap>{act.title}</Typography>
-                    <Typography variant="caption" color="text.secondary" display="block" noWrap>{act.description}</Typography>
+                    <Typography sx={{ fontWeight: '700' }} variant="body2" noWrap>{act.title}</Typography>
+                    <Typography sx={{ display: 'block' }} variant="caption" color="text.secondary" noWrap>{act.description}</Typography>
                   </Box>
                   <Typography variant="caption" color="text.disabled" sx={{ fontWeight: 600 }}>
                     {new Date(act.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -453,10 +453,10 @@ const BookingsView = ({ hideHeader }) => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Booking Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -467,25 +467,24 @@ const BookingsView = ({ hideHeader }) => {
 
       {/* Filters & Search Header */}
       <DashboardCard>
-        <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} md={4}>
-            <TextField
+        <Grid sx={{ alignItems: 'center' }} container spacing={2}>
+          <Grid size={{ xs: 12, md: 4 }}>
+            <TextField slotProps={{ input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon sx={{ color: 'text.secondary' }} />
+                  </InputAdornment>
+                ),
+              } }}
               fullWidth
               size="small"
               placeholder="Search by ID, Tracking ID, Customer or Captain... (Press Enter)"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyPress={handleSearchKeyPress}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon sx={{ color: 'text.secondary' }} />
-                  </InputAdornment>
-                ),
-              }}
             />
           </Grid>
-          <Grid item xs={6} md={3}>
+          <Grid size={{ xs: 6, md: 3 }}>
             <FormControl fullWidth size="small">
               <InputLabel>Service Category</InputLabel>
               <Select
@@ -500,7 +499,7 @@ const BookingsView = ({ hideHeader }) => {
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={6} md={3}>
+          <Grid size={{ xs: 6, md: 3 }}>
             <FormControl fullWidth size="small">
               <InputLabel>Booking Status</InputLabel>
               <Select
@@ -516,7 +515,7 @@ const BookingsView = ({ hideHeader }) => {
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={12} md={2}>
+          <Grid size={{ xs: 12, md: 2 }}>
             <Button
               fullWidth
               variant="contained"
@@ -559,7 +558,7 @@ const BookingsView = ({ hideHeader }) => {
                 {bookings.map((b) => (
                   <TableRow key={b.id} hover>
                     <TableCell>
-                      <Typography variant="body2" fontWeight={700} sx={{ fontFamily: 'Outfit' }}>{b.tracking_id || `#${b.id}`}</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 700, fontFamily: 'Outfit' }}>{b.tracking_id || `#${b.id}`}</Typography>
                     </TableCell>
                     <TableCell sx={{ fontWeight: 600 }}>{b.customer?.full_name}</TableCell>
                     <TableCell sx={{ fontWeight: 600 }}>{b.worker?.full_name || <Typography variant="caption" color="error" sx={{ fontWeight: 700 }}>Not Assigned</Typography>}</TableCell>
@@ -574,7 +573,7 @@ const BookingsView = ({ hideHeader }) => {
                     </TableCell>
                     <TableCell sx={{ color: tokens.colors.textSecondary, fontWeight: 500 }}>{new Date(b.created_at).toLocaleDateString()}</TableCell>
                     <TableCell align="right">
-                      <Box display="flex" justifyContent="flex-end" gap={1}>
+                      <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
                         <IconButton color="primary" onClick={() => handleOpenDetails(b.id)} size="small">
                           <VisibilityIcon />
                         </IconButton>
@@ -623,26 +622,26 @@ const BookingsView = ({ hideHeader }) => {
       {selectedBooking && (
         <Dialog open={openDetailDialog} onClose={() => setOpenDetailDialog(false)} maxWidth="md" fullWidth>
           <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="h6" fontWeight="bold">Detailed Log — {selectedBooking.tracking_id || `#${selectedBooking.id}`}</Typography>
+            <Typography sx={{ fontWeight: 'bold' }} variant="h6">Detailed Log — {selectedBooking.tracking_id || `#${selectedBooking.id}`}</Typography>
             <IconButton onClick={() => setOpenDetailDialog(false)}>
               <CloseIcon />
             </IconButton>
           </DialogTitle>
           <DialogContent dividers sx={{ borderColor: tokens.borderColor }}>
             <Grid container spacing={3}>
-              <Grid item xs={12} sm={6}>
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase>Customer Information</Typography>
-                <Typography variant="body1" fontWeight="bold" sx={{ mt: 0.5 }}>{selectedBooking.customer?.full_name}</Typography>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase>Customer Information</Typography>
+                <Typography variant="body1" sx={{ fontWeight: 'bold', mt: 0.5 }}>{selectedBooking.customer?.full_name}</Typography>
                 <Typography variant="body2" color="text.secondary">{selectedBooking.customer?.email}</Typography>
                 <Typography variant="body2" color="text.secondary">{selectedBooking.customer?.phone}</Typography>
                 <Typography variant="body2" sx={{ mt: 1 }}>{selectedBooking.address}</Typography>
               </Grid>
 
-              <Grid item xs={12} sm={6}>
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase>Captain Details</Typography>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase>Captain Details</Typography>
                 {selectedBooking.worker ? (
                   <Box sx={{ mt: 0.5 }}>
-                    <Typography variant="body1" fontWeight="bold">{selectedBooking.worker.full_name}</Typography>
+                    <Typography sx={{ fontWeight: 'bold' }} variant="body1">{selectedBooking.worker.full_name}</Typography>
                     <Typography variant="body2" color="text.secondary">{selectedBooking.worker.email}</Typography>
                     <Typography variant="body2" color="text.secondary">{selectedBooking.worker.phone}</Typography>
                     <Button
@@ -676,39 +675,39 @@ const BookingsView = ({ hideHeader }) => {
                 )}
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Divider sx={{ my: 1 }} />
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom>Work Details</Typography>
+                <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase gutterBottom>Work Details</Typography>
                 <Typography variant="body2"><strong>Problem Category:</strong> {selectedBooking.service_category_detail?.name}</Typography>
                 <Typography variant="body2"><strong>Job Type:</strong> {selectedBooking.problem_type}</Typography>
                 <Typography variant="body2" sx={{ mt: 1 }}><strong>Description:</strong> {selectedBooking.problem_description}</Typography>
               </Grid>
 
               {/* Photos Section */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Divider sx={{ my: 1 }} />
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom>Uploaded Visual Media</Typography>
+                <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase gutterBottom>Uploaded Visual Media</Typography>
                 <Grid container spacing={2}>
-                  <Grid item xs={6} sm={3}>
-                    <Typography variant="caption" display="block" color="text.secondary" fontWeight="700">Before Photo</Typography>
+                  <Grid size={{ xs: 6, sm: 3 }}>
+                    <Typography sx={{ display: 'block', fontWeight: '700' }} variant="caption" color="text.secondary">Before Photo</Typography>
                     {selectedBooking.before_photo ? (
                       <Box component="img" src={buildMediaUrl(selectedBooking.before_photo)} sx={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: `${tokens.borderRadiusSm}px`, border: `1px solid ${tokens.borderColor}` }} />
                     ) : <Typography variant="caption" color="text.disabled">None</Typography>}
                   </Grid>
-                  <Grid item xs={6} sm={3}>
-                    <Typography variant="caption" display="block" color="text.secondary" fontWeight="700">After Photo</Typography>
+                  <Grid size={{ xs: 6, sm: 3 }}>
+                    <Typography sx={{ display: 'block', fontWeight: '700' }} variant="caption" color="text.secondary">After Photo</Typography>
                     {selectedBooking.after_photo ? (
                       <Box component="img" src={buildMediaUrl(selectedBooking.after_photo)} sx={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: `${tokens.borderRadiusSm}px`, border: `1px solid ${tokens.borderColor}` }} />
                     ) : <Typography variant="caption" color="text.disabled">None</Typography>}
                   </Grid>
-                  <Grid item xs={6} sm={3}>
-                    <Typography variant="caption" display="block" color="text.secondary" fontWeight="700">Spare Part Invoice Copy</Typography>
+                  <Grid size={{ xs: 6, sm: 3 }}>
+                    <Typography sx={{ display: 'block', fontWeight: '700' }} variant="caption" color="text.secondary">Spare Part Invoice Copy</Typography>
                     {selectedBooking.spare_part_photo ? (
                       <Box component="img" src={buildMediaUrl(selectedBooking.spare_part_photo)} sx={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: `${tokens.borderRadiusSm}px`, border: `1px solid ${tokens.borderColor}` }} />
                     ) : <Typography variant="caption" color="text.disabled">None</Typography>}
                   </Grid>
-                  <Grid item xs={6} sm={3}>
-                    <Typography variant="caption" display="block" color="text.secondary" fontWeight="700">Offsite Invoice Copy</Typography>
+                  <Grid size={{ xs: 6, sm: 3 }}>
+                    <Typography sx={{ display: 'block', fontWeight: '700' }} variant="caption" color="text.secondary">Offsite Invoice Copy</Typography>
                     {selectedBooking.invoice_photo ? (
                       <Box component="img" src={buildMediaUrl(selectedBooking.invoice_photo)} sx={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: `${tokens.borderRadiusSm}px`, border: `1px solid ${tokens.borderColor}` }} />
                     ) : <Typography variant="caption" color="text.disabled">None</Typography>}
@@ -718,26 +717,26 @@ const BookingsView = ({ hideHeader }) => {
 
               {/* Bill Details */}
               {selectedBooking.bill && (
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Divider sx={{ my: 1 }} />
-                  <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom>Invoice Calculation</Typography>
+                  <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase gutterBottom>Invoice Calculation</Typography>
                   <Box sx={{ p: 2, bgcolor: tokens.colors.bg, borderRadius: `${tokens.borderRadiusSm}px`, border: `1px solid ${tokens.borderColor}` }}>
-                    <Box display="flex" justifyContent="space-between" mb={0.5}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
                       <Typography variant="body2">Base Labour Charge:</Typography>
-                      <Typography variant="body2" fontWeight="bold">₹{selectedBooking.bill.labour_charges}</Typography>
+                      <Typography sx={{ fontWeight: 'bold' }} variant="body2">₹{selectedBooking.bill.labour_charges}</Typography>
                     </Box>
-                    <Box display="flex" justifyContent="space-between" mb={0.5}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
                       <Typography variant="body2">Spare Parts Charges:</Typography>
-                      <Typography variant="body2" fontWeight="bold">₹{selectedBooking.bill.parts_charges}</Typography>
+                      <Typography sx={{ fontWeight: 'bold' }} variant="body2">₹{selectedBooking.bill.parts_charges}</Typography>
                     </Box>
-                    <Box display="flex" justifyContent="space-between" mb={0.5}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
                       <Typography variant="body2">GST (18%):</Typography>
-                      <Typography variant="body2" fontWeight="bold">₹{selectedBooking.bill.gst}</Typography>
+                      <Typography sx={{ fontWeight: 'bold' }} variant="body2">₹{selectedBooking.bill.gst}</Typography>
                     </Box>
                     <Divider sx={{ my: 1, borderColor: tokens.borderColor }} />
-                    <Box display="flex" justifyContent="space-between">
-                      <Typography variant="subtitle2" fontWeight="700">Grand Total:</Typography>
-                      <Typography variant="subtitle2" color="primary" fontWeight="bold">₹{selectedBooking.bill.grand_total}</Typography>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                      <Typography sx={{ fontWeight: '700' }} variant="subtitle2">Grand Total:</Typography>
+                      <Typography sx={{ fontWeight: 'bold' }} variant="subtitle2" color="primary">₹{selectedBooking.bill.grand_total}</Typography>
                     </Box>
                   </Box>
                 </Grid>
@@ -863,10 +862,10 @@ const WorkersView = ({ hideHeader }) => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Worker (Captain) Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -896,10 +895,10 @@ const WorkersView = ({ hideHeader }) => {
                 {workers.map((w) => (
                   <TableRow key={w.user.id} hover>
                     <TableCell>
-                      <Box display="flex" alignItems="center" gap={2}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                         <Avatar src={buildMediaUrl(w.profile?.profile_photo)} />
                         <Box>
-                          <Typography variant="body2" fontWeight={700} sx={{ fontFamily: 'Outfit' }}>{w.user.full_name}</Typography>
+                          <Typography variant="body2" sx={{ fontWeight: 700, fontFamily: 'Outfit' }}>{w.user.full_name}</Typography>
                           <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>{w.user.email} | {w.user.phone}</Typography>
                         </Box>
                       </Box>
@@ -922,13 +921,13 @@ const WorkersView = ({ hideHeader }) => {
                       />
                     </TableCell>
                     <TableCell>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                         <StarIcon sx={{ color: '#FBBC05', fontSize: 18 }} />
-                        <Typography variant="body2" fontWeight="700">{w.rating || 'N/A'}</Typography>
+                        <Typography sx={{ fontWeight: '700' }} variant="body2">{w.rating || 'N/A'}</Typography>
                       </Box>
                     </TableCell>
                     <TableCell align="right">
-                      <Box display="flex" justifyContent="flex-end" gap={1}>
+                      <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
                         <Button
                           size="small"
                           variant="outlined"
@@ -985,7 +984,7 @@ const WorkersView = ({ hideHeader }) => {
       {selectedWorker && (
         <Dialog open={openKYCDialog} onClose={() => setOpenKYCDialog(false)} maxWidth="md" fullWidth>
           <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="h6" fontWeight="bold">Detailed Portfolio — {selectedWorker.user?.full_name}</Typography>
+            <Typography sx={{ fontWeight: 'bold' }} variant="h6">Detailed Portfolio — {selectedWorker.user?.full_name}</Typography>
             <IconButton onClick={() => setOpenKYCDialog(false)}>
               <CloseIcon />
             </IconButton>
@@ -993,15 +992,15 @@ const WorkersView = ({ hideHeader }) => {
           <DialogContent dividers sx={{ borderColor: tokens.borderColor }}>
             <Grid container spacing={3}>
               {/* Personal */}
-              <Grid item xs={12} sm={6}>
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom>Contact Info</Typography>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase gutterBottom>Contact Info</Typography>
                 <Typography variant="body2"><strong>Email:</strong> {selectedWorker.user?.email}</Typography>
                 <Typography variant="body2"><strong>Phone:</strong> {selectedWorker.user?.phone}</Typography>
                 <Typography variant="body2"><strong>Address:</strong> {selectedWorker.profile?.address}, {selectedWorker.profile?.city}, {selectedWorker.profile?.state}</Typography>
               </Grid>
               {/* Finance */}
-              <Grid item xs={12} sm={6}>
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom>Bank Details</Typography>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase gutterBottom>Bank Details</Typography>
                 <Typography variant="body2"><strong>Bank Account:</strong> {selectedWorker.profile?.bank_account || 'N/A'}</Typography>
                 <Typography variant="body2"><strong>IFSC Code:</strong> {selectedWorker.profile?.ifsc_code || 'N/A'}</Typography>
                 <Typography variant="body2"><strong>PAN Number:</strong> {selectedWorker.profile?.pan_number || 'N/A'}</Typography>
@@ -1009,18 +1008,18 @@ const WorkersView = ({ hideHeader }) => {
               </Grid>
 
               {/* KYC images */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Divider sx={{ my: 1 }} />
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom sx={{ mt: 1 }}>KYC Identity Cards</Typography>
+                <Typography variant="subtitle2" color="text.secondary" uppercase gutterBottom sx={{ fontWeight: '700', mt: 1 }}>KYC Identity Cards</Typography>
                 <Grid container spacing={3}>
-                  <Grid item xs={6}>
-                    <Typography variant="caption" display="block" color="text.secondary" fontWeight="700" gutterBottom>Aadhaar Photo</Typography>
+                  <Grid size={{ xs: 6 }}>
+                    <Typography sx={{ display: 'block', fontWeight: '700' }} variant="caption" color="text.secondary" gutterBottom>Aadhaar Photo</Typography>
                     {selectedWorker.profile?.aadhaar_photo ? (
                       <Box component="img" src={buildMediaUrl(selectedWorker.profile.aadhaar_photo)} sx={{ width: '100%', height: 200, objectFit: 'contain', border: `1px solid ${tokens.borderColor}`, borderRadius: `${tokens.borderRadiusSm}px` }} />
                     ) : <Alert severity="warning">No Aadhaar copy uploaded</Alert>}
                   </Grid>
-                  <Grid item xs={6}>
-                    <Typography variant="caption" display="block" color="text.secondary" fontWeight="700" gutterBottom>PAN Photo</Typography>
+                  <Grid size={{ xs: 6 }}>
+                    <Typography sx={{ display: 'block', fontWeight: '700' }} variant="caption" color="text.secondary" gutterBottom>PAN Photo</Typography>
                     {selectedWorker.profile?.pan_photo ? (
                       <Box component="img" src={buildMediaUrl(selectedWorker.profile.pan_photo)} sx={{ width: '100%', height: 200, objectFit: 'contain', border: `1px solid ${tokens.borderColor}`, borderRadius: `${tokens.borderRadiusSm}px` }} />
                     ) : <Alert severity="warning">No PAN copy uploaded</Alert>}
@@ -1029,22 +1028,22 @@ const WorkersView = ({ hideHeader }) => {
               </Grid>
 
               {/* Wallet Ledger */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Divider sx={{ my: 1 }} />
-                <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom sx={{ mt: 1 }}>Wallet Balance Details</Typography>
+                <Typography variant="subtitle2" color="text.secondary" uppercase gutterBottom sx={{ fontWeight: '700', mt: 1 }}>Wallet Balance Details</Typography>
                 {selectedWorker.wallet ? (
                   <Box>
-                    <Box display="flex" gap={3} mb={3}>
+                    <Box sx={{ display: 'flex', gap: 3, mb: 3 }}>
                       <Box sx={{ p: 2, flex: 1, bgcolor: tokens.colors.bg, borderRadius: `${tokens.borderRadiusSm}px`, border: `1px solid ${tokens.borderColor}` }}>
-                        <Typography variant="caption" color="text.secondary" fontWeight="700" uppercase>Current Balance</Typography>
-                        <Typography variant="h6" fontWeight="bold" sx={{ mt: 0.5 }}>₹{selectedWorker.wallet.current_balance}</Typography>
+                        <Typography sx={{ fontWeight: '700' }} variant="caption" color="text.secondary" uppercase>Current Balance</Typography>
+                        <Typography variant="h6" sx={{ fontWeight: 'bold', mt: 0.5 }}>₹{selectedWorker.wallet.current_balance}</Typography>
                       </Box>
                       <Box sx={{ p: 2, flex: 1, bgcolor: tokens.colors.bg, borderRadius: `${tokens.borderRadiusSm}px`, border: `1px solid ${tokens.borderColor}` }}>
-                        <Typography variant="caption" color="text.secondary" fontWeight="700" uppercase>Pending Balance</Typography>
-                        <Typography variant="h6" fontWeight="bold" sx={{ mt: 0.5 }}>₹{selectedWorker.wallet.pending_balance}</Typography>
+                        <Typography sx={{ fontWeight: '700' }} variant="caption" color="text.secondary" uppercase>Pending Balance</Typography>
+                        <Typography variant="h6" sx={{ fontWeight: 'bold', mt: 0.5 }}>₹{selectedWorker.wallet.pending_balance}</Typography>
                       </Box>
                     </Box>
-                    <Typography variant="caption" display="block" color="text.secondary" fontWeight="700" uppercase gutterBottom>Transactions Log</Typography>
+                    <Typography sx={{ display: 'block', fontWeight: '700' }} variant="caption" color="text.secondary" uppercase gutterBottom>Transactions Log</Typography>
                     <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: `${tokens.borderRadiusSm}px`, borderColor: tokens.borderColor }}>
                       <Table size="small">
                         <TableHead>
@@ -1160,10 +1159,10 @@ const CustomersView = ({ hideHeader }) => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Customer Directory
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -1205,7 +1204,7 @@ const CustomersView = ({ hideHeader }) => {
                       )}
                     </TableCell>
                     <TableCell align="right">
-                      <Box display="flex" justifyContent="flex-end" gap={1}>
+                      <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
                         <Button
                           size="small"
                           variant="outlined"
@@ -1262,20 +1261,20 @@ const CustomersView = ({ hideHeader }) => {
       {selectedCustomer && (
         <Dialog open={openHistoryDialog} onClose={() => setOpenHistoryDialog(false)} maxWidth="md" fullWidth>
           <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="h6" fontWeight="bold">Customer Profile & History — {selectedCustomer.user?.full_name}</Typography>
+            <Typography sx={{ fontWeight: 'bold' }} variant="h6">Customer Profile & History — {selectedCustomer.user?.full_name}</Typography>
             <IconButton onClick={() => setOpenHistoryDialog(false)}>
               <CloseIcon />
             </IconButton>
           </DialogTitle>
           <DialogContent dividers sx={{ borderColor: tokens.borderColor }}>
-            <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom>Personal Information</Typography>
+            <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase gutterBottom>Personal Information</Typography>
             <Typography variant="body2"><strong>Email:</strong> {selectedCustomer.user?.email}</Typography>
             <Typography variant="body2"><strong>Phone:</strong> {selectedCustomer.user?.phone}</Typography>
             <Typography variant="body2"><strong>Home Address:</strong> {selectedCustomer.profile?.address || 'N/A'}</Typography>
             <Typography variant="body2"><strong>City/State:</strong> {selectedCustomer.profile?.city}, {selectedCustomer.profile?.state}</Typography>
 
             <Divider sx={{ my: 3 }} />
-            <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom>Bookings History</Typography>
+            <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase gutterBottom>Bookings History</Typography>
             <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: `${tokens.borderRadiusSm}px`, borderColor: tokens.borderColor }}>
               <Table size="small">
                 <TableHead>
@@ -1307,7 +1306,7 @@ const CustomersView = ({ hideHeader }) => {
             </TableContainer>
 
             <Divider sx={{ my: 3 }} />
-            <Typography variant="subtitle2" color="text.secondary" fontWeight="700" uppercase gutterBottom>Payments log</Typography>
+            <Typography sx={{ fontWeight: '700' }} variant="subtitle2" color="text.secondary" uppercase gutterBottom>Payments log</Typography>
             <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: `${tokens.borderRadiusSm}px`, borderColor: tokens.borderColor }}>
               <Table size="small">
                 <TableHead>
@@ -1403,10 +1402,10 @@ const CategoriesView = ({ hideHeader }) => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Service Categories Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -1505,7 +1504,7 @@ const CategoriesView = ({ hideHeader }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
-            <Box display="flex" justifyContent="space-between" alignItems="center">
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Typography variant="body2">Category Active Status:</Typography>
               <Switch
                 checked={isCategoryActive}
@@ -1695,10 +1694,10 @@ const PaymentsView = ({ hideHeader }) => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Payment Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -1709,25 +1708,24 @@ const PaymentsView = ({ hideHeader }) => {
 
       {/* Search & Filter Header */}
       <DashboardCard>
-        <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} md={4}>
-            <TextField
+        <Grid sx={{ alignItems: 'center' }} container spacing={2}>
+          <Grid size={{ xs: 12, md: 4 }}>
+            <TextField slotProps={{ input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon />
+                  </InputAdornment>
+                ),
+              } }}
               fullWidth
               size="small"
               placeholder="Search by Transaction ID, Tracking ID... (Enter)"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyPress={handleKeyPress}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon />
-                  </InputAdornment>
-                ),
-              }}
             />
           </Grid>
-          <Grid item xs={6} md={2}>
+          <Grid size={{ xs: 6, md: 2 }}>
             <FormControl fullWidth size="small">
               <InputLabel>Method</InputLabel>
               <Select
@@ -1741,7 +1739,7 @@ const PaymentsView = ({ hideHeader }) => {
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={6} md={2}>
+          <Grid size={{ xs: 6, md: 2 }}>
             <FormControl fullWidth size="small">
               <InputLabel>Status</InputLabel>
               <Select
@@ -1757,7 +1755,7 @@ const PaymentsView = ({ hideHeader }) => {
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={12} md={4} display="flex" gap={1.5}>
+          <Grid sx={{ display: 'flex', gap: 1.5 }} size={{ xs: 12, md: 4 }}>
             <Button
               variant="contained"
               onClick={fetchPayments}
@@ -1896,10 +1894,10 @@ const BillsView = ({ hideHeader }) => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Invoice & Bill Registry
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -1910,21 +1908,20 @@ const BillsView = ({ hideHeader }) => {
 
       {/* Search Header */}
       <DashboardCard>
-        <Box display="flex" gap={2}>
-          <TextField
+        <Box sx={{ display: 'flex', gap: 2 }}>
+          <TextField slotProps={{ input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon />
+                </InputAdornment>
+              ),
+            } }}
             fullWidth
             size="small"
             placeholder="Search by Bill Number, Booking Tracking ID... (Press Enter)"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyPress={handleKeyPress}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon />
-                </InputAdornment>
-              ),
-            }}
           />
           <Button
             variant="contained"
@@ -2015,29 +2012,29 @@ const BillsView = ({ hideHeader }) => {
       {selectedBill && (
         <Dialog open={openBillDialog} onClose={() => setOpenBillDialog(false)} maxWidth="sm" fullWidth>
           <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="h6" fontWeight="bold">Invoice Summary — #INV-{selectedBill.id + 5000}</Typography>
+            <Typography sx={{ fontWeight: 'bold' }} variant="h6">Invoice Summary — #INV-{selectedBill.id + 5000}</Typography>
             <IconButton onClick={() => setOpenBillDialog(false)}>
               <CloseIcon />
             </IconButton>
           </DialogTitle>
           <DialogContent dividers sx={{ borderColor: tokens.borderColor }}>
             <Grid container spacing={2}>
-              <Grid item xs={12}>
-                <Typography variant="caption" color="text.secondary" fontWeight="700" uppercase>Booking Reference</Typography>
-                <Typography variant="body2" fontWeight="bold">{selectedBill.booking_detail?.tracking_id} ({selectedBill.booking_detail?.service_category_detail?.name})</Typography>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ fontWeight: '700' }} variant="caption" color="text.secondary" uppercase>Booking Reference</Typography>
+                <Typography sx={{ fontWeight: 'bold' }} variant="body2">{selectedBill.booking_detail?.tracking_id} ({selectedBill.booking_detail?.service_category_detail?.name})</Typography>
               </Grid>
-              <Grid item xs={6}>
-                <Typography variant="caption" color="text.secondary" fontWeight="700" uppercase>Customer</Typography>
+              <Grid size={{ xs: 6 }}>
+                <Typography sx={{ fontWeight: '700' }} variant="caption" color="text.secondary" uppercase>Customer</Typography>
                 <Typography variant="body2">{selectedBill.booking_detail?.customer?.full_name}</Typography>
               </Grid>
-              <Grid item xs={6}>
-                <Typography variant="caption" color="text.secondary" fontWeight="700" uppercase>Captain Professional</Typography>
+              <Grid size={{ xs: 6 }}>
+                <Typography sx={{ fontWeight: '700' }} variant="caption" color="text.secondary" uppercase>Captain Professional</Typography>
                 <Typography variant="body2">{selectedBill.booking_detail?.worker?.full_name || 'Unassigned'}</Typography>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Divider sx={{ my: 1 }} />
-                <Typography variant="caption" color="text.secondary" display="block" fontWeight="700" uppercase gutterBottom sx={{ mt: 1 }}>Purchased Spare Parts / Spare Items List</Typography>
+                <Typography variant="caption" color="text.secondary" uppercase gutterBottom sx={{ display: 'block', fontWeight: '700', mt: 1 }}>Purchased Spare Parts / Spare Items List</Typography>
                 {selectedBill.items && selectedBill.items.length > 0 ? (
                   <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: `${tokens.borderRadiusSm}px`, borderColor: tokens.borderColor }}>
                     <Table size="small">
@@ -2065,9 +2062,9 @@ const BillsView = ({ hideHeader }) => {
               </Grid>
 
               {/* Uploaded Supplier Copy */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Divider sx={{ my: 1 }} />
-                <Typography variant="caption" color="text.secondary" display="block" fontWeight="700" uppercase gutterBottom sx={{ mt: 1 }}>Spare Parts Store Receipt Photo</Typography>
+                <Typography variant="caption" color="text.secondary" uppercase gutterBottom sx={{ display: 'block', fontWeight: '700', mt: 1 }}>Spare Parts Store Receipt Photo</Typography>
                 {selectedBill.booking_detail?.spare_part_photo ? (
                   <Box component="img" src={buildMediaUrl(selectedBill.booking_detail.spare_part_photo)} sx={{ width: '100%', height: 180, objectFit: 'contain', border: `1px solid ${tokens.borderColor}`, borderRadius: `${tokens.borderRadiusSm}px` }} />
                 ) : (
@@ -2075,9 +2072,9 @@ const BillsView = ({ hideHeader }) => {
                 )}
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Divider sx={{ my: 1 }} />
-                <Typography variant="caption" color="text.secondary" display="block" fontWeight="700" uppercase gutterBottom sx={{ mt: 1 }}>Offsite Workshop Store Invoice Photo</Typography>
+                <Typography variant="caption" color="text.secondary" uppercase gutterBottom sx={{ display: 'block', fontWeight: '700', mt: 1 }}>Offsite Workshop Store Invoice Photo</Typography>
                 {selectedBill.booking_detail?.invoice_photo ? (
                   <Box component="img" src={buildMediaUrl(selectedBill.booking_detail.invoice_photo)} sx={{ width: '100%', height: 180, objectFit: 'contain', border: `1px solid ${tokens.borderColor}`, borderRadius: `${tokens.borderRadiusSm}px` }} />
                 ) : (
@@ -2131,10 +2128,10 @@ const ReviewsView = ({ hideHeader }) => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Ratings & Reviews
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -2186,9 +2183,9 @@ const ReviewsView = ({ hideHeader }) => {
                     <TableCell sx={{ fontWeight: 600 }}>{r.customer_name}</TableCell>
                     <TableCell sx={{ fontWeight: 600 }}>{r.worker_name}</TableCell>
                     <TableCell>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                         <StarIcon sx={{ color: '#FBBC05', fontSize: 18 }} />
-                        <Typography variant="body2" fontWeight="bold">{r.rating}</Typography>
+                        <Typography sx={{ fontWeight: 'bold' }} variant="body2">{r.rating}</Typography>
                       </Box>
                     </TableCell>
                     <TableCell sx={{ maxWidth: '300px', color: tokens.colors.textSecondary, fontWeight: 500 }}>
@@ -2280,11 +2277,11 @@ const ReportsView = ({ hideHeader }) => {
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
           <Box>
-            <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+            <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
               Reports & Analytics
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -2314,7 +2311,7 @@ const ReportsView = ({ hideHeader }) => {
           <DashboardCard>
             <Box sx={{ py: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 140 }}>
               <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Success Completion Rate</Typography>
-              <Typography variant="h3" fontWeight={700} sx={{ mt: 1.5, color: '#34A853', fontFamily: 'Outfit' }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, mt: 1.5, color: '#34A853', fontFamily: 'Outfit' }}>
                 {reportData.successRate}%
               </Typography>
             </Box>
@@ -2324,7 +2321,7 @@ const ReportsView = ({ hideHeader }) => {
           <DashboardCard>
             <Box sx={{ py: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 140 }}>
               <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Booking Cancellation Rate</Typography>
-              <Typography variant="h3" fontWeight={700} sx={{ mt: 1.5, color: '#EA4335', fontFamily: 'Outfit' }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, mt: 1.5, color: '#EA4335', fontFamily: 'Outfit' }}>
                 {reportData.cancelRate}%
               </Typography>
             </Box>
@@ -2408,10 +2405,10 @@ const NotificationsView = ({ hideHeader }) => {
   };
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Broadcast Announcements
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -2425,7 +2422,7 @@ const NotificationsView = ({ hideHeader }) => {
         <Box sx={span.third}>
           <DashboardCard title="Create Announcement">
             <form onSubmit={handleBroadcast}>
-              <Box display="flex" flexDirection="column" gap={2.5}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
                 <FormControl size="small" fullWidth>
                   <InputLabel>Target Recipients</InputLabel>
                   <Select
@@ -2477,15 +2474,15 @@ const NotificationsView = ({ hideHeader }) => {
         <Box sx={span.twoThirds}>
           <DashboardCard title="Sent Announcements History Log">
             {loading ? (
-              <Box display="flex" justifyContent="center" py={4}>
+              <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
                 <CircularProgress />
               </Box>
             ) : (
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
                 {announcements.map((a) => (
                   <Box key={a.id} sx={{ p: 2.5, border: `1px solid ${tokens.borderColor}`, borderRadius: `${tokens.borderRadiusSm}px`, bgcolor: tokens.colors.bg }}>
-                    <Box display="flex" justifyContent="space-between" alignItems="flex-start" mb={1} gap={2}>
-                      <Typography variant="body2" fontWeight={700} sx={{ fontFamily: 'Outfit' }}>{a.title}</Typography>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1, gap: 2 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, fontFamily: 'Outfit' }}>{a.title}</Typography>
                       <Chip label={a.recipient_type.replace('_', ' ').toUpperCase()} size="small" sx={{ fontWeight: 700 }} />
                     </Box>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2, fontWeight: 500 }}>{a.message}</Typography>
@@ -2573,10 +2570,10 @@ const SettingsView = ({ hideHeader }) => {
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             System Settings
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -2588,7 +2585,7 @@ const SettingsView = ({ hideHeader }) => {
       <DashboardCard title="System Parameters Form">
         <form onSubmit={handleSave}>
           <Grid container spacing={3}>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 label="Company Name"
                 size="small"
@@ -2597,7 +2594,7 @@ const SettingsView = ({ hideHeader }) => {
                 onChange={(e) => setCompanyName(e.target.value)}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 label="GST Tax Percentage (%)"
                 size="small"
@@ -2607,7 +2604,7 @@ const SettingsView = ({ hideHeader }) => {
                 onChange={(e) => setGstPercentage(parseFloat(e.target.value) || 0.0)}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 label="Support Contact Email"
                 size="small"
@@ -2617,7 +2614,7 @@ const SettingsView = ({ hideHeader }) => {
                 onChange={(e) => setSupportEmail(e.target.value)}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 label="Support Help Phone"
                 size="small"
@@ -2626,7 +2623,7 @@ const SettingsView = ({ hideHeader }) => {
                 onChange={(e) => setSupportPhone(e.target.value)}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <TextField
                 label="Corporate Address / Contacts Info"
                 size="small"
@@ -2637,7 +2634,7 @@ const SettingsView = ({ hideHeader }) => {
                 onChange={(e) => setContactDetails(e.target.value)}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <TextField
                 label="Terms & Conditions Copy"
                 size="small"
@@ -2648,7 +2645,7 @@ const SettingsView = ({ hideHeader }) => {
                 onChange={(e) => setTerms(e.target.value)}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <TextField
                 label="Privacy Policy Copy"
                 size="small"
@@ -2659,7 +2656,7 @@ const SettingsView = ({ hideHeader }) => {
                 onChange={(e) => setPrivacy(e.target.value)}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Button
                 type="submit"
                 variant="contained"
@@ -2763,10 +2760,10 @@ const ProfileView = ({ hideHeader }) => {
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {!hideHeader && (
         <Box sx={{ mb: 1 }}>
-          <Typography variant="h4" fontWeight={700} fontFamily="Outfit" color="#0F0F14">
+          <Typography sx={{ fontWeight: 700, fontFamily: 'Outfit' }} variant="h4" color="#0F0F14">
             Admin Profile Settings
           </Typography>
           <Typography variant="body2" color="text.secondary">

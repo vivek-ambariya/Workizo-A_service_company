@@ -139,10 +139,10 @@ function BookingFlow() {
                       flexDirection: 'column',
                       gap: 0.5
                     }}>
-                      <Typography variant="caption" color="primary" fontWeight={600} sx={{ textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                      <Typography variant="caption" color="primary" sx={{ fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                         Selected Service Category
                       </Typography>
-                      <Typography variant="h6" fontWeight={700} sx={{ fontFamily: 'Outfit, sans-serif' }}>
+                      <Typography variant="h6" sx={{ fontWeight: 700, fontFamily: 'Outfit, sans-serif' }}>
                         {selectedCategory ? selectedCategory.name : 'Loading service details...'}
                       </Typography>
                       <input type="hidden" {...register('service_category')} value={preselectedCategoryId} />
@@ -272,31 +272,28 @@ function BookingFlow() {
 
         {/* Sidebar Guide */}
         <Box sx={span.oneThird}>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             <DashboardCard title="WORKIZO Guarantee" subtitle="Why book service partners with us?">
               <List disablePadding>
                 <ListItem sx={{ px: 0, py: 1.5 }}>
                   <ListItemIcon sx={{ minWidth: 36 }}><ShieldIcon color="primary" /></ListItemIcon>
-                  <ListItemText 
+                  <ListItemText slotProps={{ primary: { fontWeight: 600 } }} 
                     primary="Verified Captains Only" 
                     secondary="All workers pass a background check and verify identification proofs."
-                    primaryTypographyProps={{ fontWeight: 600 }}
                   />
                 </ListItem>
                 <ListItem sx={{ px: 0, py: 1.5 }}>
                   <ListItemIcon sx={{ minWidth: 36 }}><CheckCircleIcon color="success" /></ListItemIcon>
-                  <ListItemText 
+                  <ListItemText slotProps={{ primary: { fontWeight: 600 } }} 
                     primary="Zero Booking Fee" 
                     secondary="Booking requests are processed for free. Pay only for labor and parts."
-                    primaryTypographyProps={{ fontWeight: 600 }}
                   />
                 </ListItem>
                 <ListItem sx={{ px: 0, py: 1.5 }}>
                   <ListItemIcon sx={{ minWidth: 36 }}><HelpIcon color="warning" /></ListItemIcon>
-                  <ListItemText 
+                  <ListItemText slotProps={{ primary: { fontWeight: 600 } }} 
                     primary="Cancellation Policy" 
                     secondary="Cancel bookings free of charge before a Captain reaches your site."
-                    primaryTypographyProps={{ fontWeight: 600 }}
                   />
                 </ListItem>
               </List>
